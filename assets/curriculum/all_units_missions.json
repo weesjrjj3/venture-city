@@ -1,0 +1,306 @@
+{
+  "unit2": {
+    "titleEn": "Bright Academy",
+    "titleAr": "أكاديمية برايت",
+    "teacherName": "Ms. Nadia",
+    "requiredItems": ["book", "notebook", "pencil", "dictionary"],
+    "items": [
+      {"id": "book", "en": "Textbook", "ar": "كتاب دراسي", "icon": "menu_book"},
+      {"id": "notebook", "en": "Notebook", "ar": "دفتر ملاحظات", "icon": "book"},
+      {"id": "pencil", "en": "Pencil", "ar": "قلم رصاص", "icon": "edit"},
+      {"id": "dictionary", "en": "Dictionary", "ar": "قاموس", "icon": "translate"},
+      {"id": "pizza", "en": "Pizza Slice", "ar": "شريحة بيتزا", "icon": "local_pizza"},
+      {"id": "umbrella", "en": "Umbrella", "ar": "مظلة", "icon": "umbrella"}
+    ],
+    "questions": [
+      {
+        "promptEn": "Ms. Nadia points right beside her desk: '___ is my English book.'",
+        "promptAr": "تشير المعلمة لكتاب بجانبها تماماً:",
+        "options": ["This", "Those", "They"],
+        "correctIndex": 0,
+        "tipEn": "Use 'This' for one object near you.",
+        "tipAr": "نستخدم This لمفرد قريب منك."
+      },
+      {
+        "promptEn": "You see two markers on the far table: '___ are blue markers.'",
+        "promptAr": "ترى قلمين على طاولة بعيدة:",
+        "options": ["That", "Those", "It"],
+        "correctIndex": 1,
+        "tipEn": "Use 'Those' for plural objects far from you.",
+        "tipAr": "نستخدم Those للجمع البعيد."
+      },
+      {
+        "promptEn": "Choose the polite classroom question:",
+        "promptAr": "اختر السؤال الصحيح داخل الصف:",
+        "options": ["May I borrow a pen?", "Borrow pen me now!", "Pen is my where?"],
+        "correctIndex": 0,
+        "tipEn": "'May I borrow...?' is polite and natural.",
+        "tipAr": "May I borrow...? صيغة مهذبة للاستعارة."
+      }
+    ],
+    "vocab": [
+      {"en": "notebook", "ar": "دفتر", "example": "Write the date in your notebook.", "exampleAr": "اكتب التاريخ في دفترك."},
+      {"en": "dictionary", "ar": "قاموس", "example": "Check new words in a dictionary.", "exampleAr": "تحقق من الكلمات الجديدة في القاموس."},
+      {"en": "board", "ar": "السبورة", "example": "Look at the board, please.", "exampleAr": "انظر إلى السبورة من فضلك."},
+      {"en": "backpack", "ar": "حقيبة ظهر", "example": "My books are in my backpack.", "exampleAr": "كتبي داخل حقيبتي."}
+    ]
+  },
+  "unit3": {
+    "titleEn": "Oakwood Park",
+    "titleAr": "حديقة أوكوود",
+    "hostName": "Layla",
+    "questions": [
+      {
+        "promptEn": "That's my brother Karim. ___ favorite sport is soccer.",
+        "promptAr": "ذلك أخي كريم. رياضته المفضلة كرة القدم.",
+        "options": ["His", "Her", "Our"],
+        "correctIndex": 0,
+        "tipEn": "Use 'His' for a boy or man.",
+        "tipAr": "نستخدم His للمذكر المفرد."
+      },
+      {
+        "promptEn": "Meet my sister Amina. ___ baby son is one year old.",
+        "promptAr": "تعرّف على أختي أمينة. ابنها الرضيع عمره سنة.",
+        "options": ["His", "Her", "Their"],
+        "correctIndex": 1,
+        "tipEn": "Use 'Her' for a girl or woman.",
+        "tipAr": "نستخدم Her للمؤنث المفرد."
+      },
+      {
+        "promptEn": "These are my parents. ___ house is near Oakwood Park.",
+        "promptAr": "هذان والداي. منزلهما قريب من الحديقة.",
+        "options": ["My", "Its", "Their"],
+        "correctIndex": 2,
+        "tipEn": "Use 'Their' for two or more other people.",
+        "tipAr": "نستخدم Their للجمع الغائب."
+      },
+      {
+        "promptEn": "We brought sandwiches to the picnic! ___ basket is on the grass.",
+        "promptAr": "أحضرنا شطائر للنزهة! سلتنا على العشب.",
+        "options": ["Our", "His", "Your"],
+        "correctIndex": 0,
+        "tipEn": "Use 'Our' when talking about 'we'.",
+        "tipAr": "نستخدم Our عند التحدث عنا (نحن)."
+      }
+    ],
+    "vocab": [
+      {"en": "brother", "ar": "أخ", "example": "My brother lives in Cairo.", "exampleAr": "أخي يعيش في القاهرة."},
+      {"en": "sister", "ar": "أخت", "example": "Her sister is a teacher.", "exampleAr": "أختها معلمة."},
+      {"en": "parents", "ar": "الوالدان", "example": "Their parents are very kind.", "exampleAr": "والداهما لطيفان جداً."},
+      {"en": "neighbor", "ar": "جار", "example": "Our neighbor brought cake!", "exampleAr": "جارنا أحضر كعكة!"}
+    ]
+  },
+  "unit4": {
+    "titleEn": "City Clinic",
+    "titleAr": "عيادة المدينة",
+    "doctorName": "Dr. Rami",
+    "cases": [
+      {
+        "patient": "Adam",
+        "symptomEn": "He has a fever.",
+        "symptomAr": "لديه حُمّى.",
+        "icon": "thermostat",
+        "remedies": ["Rest & drink fluids", "Lift heavy boxes", "Eat spicy chips"],
+        "correctIndex": 0,
+        "grammarPrompt": "Adam ___ a high fever today.",
+        "grammarOptions": ["have", "has", "are"],
+        "grammarCorrect": 1
+      },
+      {
+        "patient": "Mona",
+        "symptomEn": "She has a headache.",
+        "symptomAr": "لديها صداع.",
+        "icon": "psychology_alt",
+        "remedies": ["Drink water & rest in a quiet room", "Turn up loud music", "Run 5 kilometers"],
+        "correctIndex": 0,
+        "grammarPrompt": "I ___ a headache after work.",
+        "grammarOptions": ["have", "has", "is"],
+        "grammarCorrect": 0
+      },
+      {
+        "patient": "Youssef",
+        "symptomEn": "He has a sore throat and cough.",
+        "symptomAr": "لديه التهاب حلق وسعال.",
+        "icon": "sick",
+        "remedies": ["Warm tea with honey", "Ice-cold soda", "Shout loudly"],
+        "correctIndex": 0,
+        "grammarPrompt": "Youssef ___ a bad cough.",
+        "grammarOptions": ["have", "has", "am"],
+        "grammarCorrect": 1
+      }
+    ],
+    "vocab": [
+      {"en": "headache", "ar": "صداع", "example": "I have a headache.", "exampleAr": "أعاني من صداع."},
+      {"en": "fever", "ar": "حُمّى", "example": "She has a fever.", "exampleAr": "لديها حُمّى."},
+      {"en": "cough", "ar": "سعال / كحة", "example": "He has a dry cough.", "exampleAr": "لديه سعال جاف."},
+      {"en": "medicine", "ar": "دواء", "example": "Take the medicine after dinner.", "exampleAr": "تناول الدواء بعد العشاء."}
+    ]
+  },
+  "unit5": {
+    "titleEn": "Metro Square",
+    "titleAr": "ساحة المترو",
+    "grid": [
+      {"id": "bank", "en": "Bank", "ar": "البنك", "icon": "account_balance", "colorHex": "0xFF1D4ED8"},
+      {"id": "pharmacy", "en": "Pharmacy", "ar": "الصيدلية", "icon": "local_pharmacy", "colorHex": "0xFFDC2626"},
+      {"id": "cafe", "en": "Cafe", "ar": "المقهى", "icon": "local_cafe", "colorHex": "0xFFB45309"},
+      {"id": "park", "en": "Park", "ar": "الحديقة", "icon": "park", "colorHex": "0xFF16A34A"},
+      {"id": "square", "en": "You", "ar": "أنت هنا", "icon": "my_location", "colorHex": "0xFF0F766E"},
+      {"id": "library", "en": "Library", "ar": "المكتبة", "icon": "local_library", "colorHex": "0xFF7C3AED"},
+      {"id": "post", "en": "Post Office", "ar": "البريد", "icon": "local_post_office", "colorHex": "0xFFEA580C"},
+      {"id": "bakery", "en": "Bakery", "ar": "المخبز", "icon": "bakery_dining", "colorHex": "0xFFDB2777"},
+      {"id": "clinic", "en": "Clinic", "ar": "العيادة", "icon": "local_hospital", "colorHex": "0xFF0284C7"}
+    ],
+    "deliveries": [
+      {
+        "clueEn": "Deliver Package #1 to the building between the Bank and the Cafe.",
+        "clueAr": "سلّم الطرد 1 إلى المبنى الواقع بين البنك والمقهى.",
+        "targetId": "pharmacy"
+      },
+      {
+        "clueEn": "Deliver Package #2 to the place across from the Park (on the right).",
+        "clueAr": "سلّم الطرد 2 إلى المكان المقابل للحديقة على جهة اليمين.",
+        "targetId": "library"
+      },
+      {
+        "clueEn": "Deliver Package #3 to the Bakery next to the Post Office.",
+        "clueAr": "سلّم الطرد 3 إلى المخبز بجانب مكتب البريد.",
+        "targetId": "bakery"
+      },
+      {
+        "clueEn": "Deliver Package #4 to the Clinic on the corner next to the Bakery.",
+        "clueAr": "سلّم الطرد 4 إلى العيادة عند الزاوية بجانب المخبز.",
+        "targetId": "clinic"
+      }
+    ],
+    "vocab": [
+      {"en": "next to", "ar": "بجانب", "example": "The bank is next to the pharmacy.", "exampleAr": "البنك بجانب الصيدلية."},
+      {"en": "across from", "ar": "مقابل", "example": "The library is across from the park.", "exampleAr": "المكتبة مقابل الحديقة."},
+      {"en": "between", "ar": "بين", "example": "The bakery is between the post office and clinic.", "exampleAr": "المخبز بين البريد والعيادة."},
+      {"en": "corner", "ar": "زاوية الشارع", "example": "Turn right at the corner.", "exampleAr": "انعطف يميناً عند الزاوية."}
+    ]
+  },
+  "unit6": {
+    "titleEn": "Central Station",
+    "titleAr": "المحطة المركزية",
+    "challenges": [
+      {
+        "hour": 8,
+        "minute": 30,
+        "promptEn": "Look at the station clock. When does Bus 14 leave?",
+        "promptAr": "انظر لساعة المحطة. متى تغادر الحافلة 14؟",
+        "options": ["at 8:30", "at 6:30", "at 8:15"],
+        "correctIndex": 0
+      },
+      {
+        "hour": 3,
+        "minute": 15,
+        "promptEn": "Check your ticket! What time is your train?",
+        "promptAr": "تحقق من تذكرتك! متى موعد القطار؟",
+        "options": ["at 3:45", "at 3:15", "at 9:15"],
+        "correctIndex": 1
+      },
+      {
+        "hour": 10,
+        "minute": 0,
+        "promptEn": "Choose the correct sentence for your meeting day and time:",
+        "promptAr": "اختر الجملة الصحيحة ليوم ووقت الاجتماع:",
+        "options": ["See you at Monday on 10:00.", "See you on Monday at 10:00.", "See you in Monday at 10:00."],
+        "correctIndex": 1
+      }
+    ],
+    "vocab": [
+      {"en": "schedule", "ar": "جدول مواعيد", "example": "Check the bus schedule.", "exampleAr": "تحقق من جدول الحافلات."},
+      {"en": "appointment", "ar": "موعد", "example": "My appointment is at 3:15.", "exampleAr": "موعدي الساعة 3:15."},
+      {"en": "quarter past", "ar": "و ربع", "example": "It is quarter past three.", "exampleAr": "الساعة الثالثة والربع."},
+      {"en": "half past", "ar": "و نصف", "example": "Class starts at half past eight.", "exampleAr": "تبدأ الحصة الثامنة والنصف."}
+    ]
+  },
+  "unit7": {
+    "titleEn": "Fresh Market",
+    "titleAr": "السوق الطازج",
+    "budget": 25,
+    "goalItems": ["apples", "milk", "bread", "eggs"],
+    "items": [
+      {"id": "apples", "en": "Apples (1 bag)", "ar": "تفاح", "price": 5, "icon": "eco"},
+      {"id": "milk", "en": "Milk", "ar": "حليب", "price": 4, "icon": "local_drink"},
+      {"id": "bread", "en": "Fresh Bread", "ar": "خبز طازج", "price": 3, "icon": "bakery_dining"},
+      {"id": "eggs", "en": "Eggs (12)", "ar": "بيض", "price": 6, "icon": "egg"},
+      {"id": "headphones", "en": "Headphones", "ar": "سماعات", "price": 18, "icon": "headphones"},
+      {"id": "cake", "en": "Party Cake", "ar": "كعكة كبيرة", "price": 14, "icon": "cake"}
+    ],
+    "vocab": [
+      {"en": "how much", "ar": "كم السعر", "example": "How much is the milk?", "exampleAr": "كم سعر الحليب؟"},
+      {"en": "change", "ar": "الباقي من النقود", "example": "Here is your change.", "exampleAr": "تفضل الباقي."},
+      {"en": "receipt", "ar": "فاتورة", "example": "Can I have the receipt?", "exampleAr": "هل يمكنني أخذ الفاتورة؟"},
+      {"en": "budget", "ar": "ميزانية", "example": "Stay under your $25 budget.", "exampleAr": "ابقَ ضمن ميزانية 25 دولار."}
+    ]
+  },
+  "unit9": {
+    "titleEn": "Sunrise Apartment",
+    "titleAr": "شقة الشروق",
+    "steps": [
+      {"id": "wake", "en": "Wake up at 7:00 AM", "ar": "أستيقظ الساعة 7 صباحاً", "icon": "alarm"},
+      {"id": "brush", "en": "Brush teeth & wash face", "ar": "أنظف أسناني وأغسل وجهي", "icon": "clean_hands"},
+      {"id": "cook", "en": "Make breakfast", "ar": "أحضّر الفطور", "icon": "free_breakfast"},
+      {"id": "leave", "en": "Leave home for class", "ar": "أغادر المنزل للدرس", "icon": "directions_walk"}
+    ],
+    "questions": [
+      {
+        "promptEn": "Look in the kitchen! Omar ___ breakfast right now.",
+        "promptAr": "انظر للمطبخ! عمر يحضّر الفطور الآن.",
+        "options": ["is making", "are making", "make"],
+        "correctIndex": 0,
+        "tipEn": "Use 'is + verb-ing' for he/she/it happening now.",
+        "tipAr": "نستخدم is + فعل مع ing للمفرد الآن."
+      },
+      {
+        "promptEn": "Sara and her brother ___ the living room.",
+        "promptAr": "سارة وأخوها ينظفان غرفة المعيشة الآن.",
+        "options": ["is cleaning", "are cleaning", "cleans"],
+        "correctIndex": 1,
+        "tipEn": "Use 'are + verb-ing' for plural subjects (they/we).",
+        "tipAr": "نستخدم are + فعل مع ing للجمع الآن."
+      }
+    ],
+    "vocab": [
+      {"en": "wake up", "ar": "يستيقظ", "example": "I wake up at seven o'clock.", "exampleAr": "أستيقظ الساعة السابعة."},
+      {"en": "breakfast", "ar": "فطور", "example": "She is making breakfast.", "exampleAr": "هي تحضّر الفطور."},
+      {"en": "dishes", "ar": "الصحون", "example": "He washes the dishes.", "exampleAr": "هو يغسل الصحون."},
+      {"en": "laundry", "ar": "الغسيل", "example": "They are doing the laundry.", "exampleAr": "هم يغسلون الملابس."}
+    ]
+  },
+  "unit10": {
+    "titleEn": "Community Club",
+    "titleAr": "النادي الاجتماعي",
+    "classes": [
+      {"id": "guitar", "en": "Guitar Basics", "ar": "أساسيات الجيتار", "dayTime": "Mon • 6:00 PM", "icon": "music_note", "colorHex": "0xFFDB2777"},
+      {"id": "english", "en": "Conversation Club", "ar": "نادي المحادثة", "dayTime": "Tue • 5:30 PM", "icon": "forum", "colorHex": "0xFF0F766E"},
+      {"id": "cooking", "en": "Healthy Cooking", "ar": "الطبخ الصحي", "dayTime": "Wed • 7:00 PM", "icon": "restaurant", "colorHex": "0xFFEA580C"},
+      {"id": "soccer", "en": "Evening Soccer", "ar": "كرة القدم المسائية", "dayTime": "Thu • 6:30 PM", "icon": "sports_soccer", "colorHex": "0xFF16A34A"}
+    ],
+    "questions": [
+      {
+        "promptEn": "What does Lina like to do on weekends?",
+        "promptAr": "ماذا تحب لينا أن تفعل في عطلة نهاية الأسبوع؟",
+        "options": ["She like to cook.", "She likes to cook.", "She liking cook."],
+        "correctIndex": 1,
+        "tipEn": "Add '-s' to 'like' for he/she/it: 'She likes to...'",
+        "tipAr": "نضيف s للفعل مع he/she/it فنقول She likes to."
+      },
+      {
+        "promptEn": "Pick the correct question for your friend:",
+        "promptAr": "اختر السؤال الصحيح لصديقك:",
+        "options": ["What do you like to do?", "What does you like to do?", "What you likes do?"],
+        "correctIndex": 0,
+        "tipEn": "Use 'do' with 'you': 'What do you like to do?'",
+        "tipAr": "نستخدم do مع الضمير you."
+      }
+    ],
+    "vocab": [
+      {"en": "hobby", "ar": "هواية", "example": "My hobby is photography.", "exampleAr": "هوايتي التصوير."},
+      {"en": "guitar", "ar": "جيتار", "example": "I like to play the guitar.", "exampleAr": "أحب العزف على الجيتار."},
+      {"en": "evening class", "ar": "حصة مسائية", "example": "The evening class starts at six.", "exampleAr": "تبدأ الحصة المسائية الساعة السادسة."},
+      {"en": "weekend", "ar": "عطلة نهاية الأسبوع", "example": "We play soccer on the weekend.", "exampleAr": "نلعب كرة القدم في عطلة نهاية الأسبوع."}
+    ]
+  }
+}

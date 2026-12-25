@@ -1,0 +1,270 @@
+import 'package:material_ui/material_ui.dart';
+import '../../../../data/repositories/player_repository.dart';
+import '../../../core/theme.dart';
+import '../../../core/widgets/id_card_widget.dart';
+
+class ProfileView extends StatelessWidget {
+  const ProfileView({
+    super.key,
+    required this.playerRepo,
+    required this.onStartUnit1,
+  });
+
+  final PlayerRepository playerRepo;
+  final VoidCallback onStartUnit1;
+
+  static const _badgeMeta = [
+    ('City Citizen', 'Unit 1', Icons.badge_rounded, Color(0xFF0F766E)),
+    ('Honor Student', 'Unit 2', Icons.school_rounded, Color(0xFF2563EB)),
+    ('Family Host', 'Unit 3', Icons.groups_rounded, Color(0xFF9333EA)),
+    ('Clinic Helper', 'Unit 4', Icons.local_hospital_rounded, Color(0xFFDC2626)),
+    ('City Courier', 'Unit 5', Icons.map_rounded, Color(0xFF0284C7)),
+    ('Time Keeper', 'Unit 6', Icons.schedule_rounded, Color(0xFFD97706)),
+    ('Smart Shopper', 'Unit 7', Icons.shopping_cart_rounded, Color(0xFF16A34A)),
+    ('Pro Worker', 'Unit 8', Icons.work_rounded, Color(0xFFEA580C)),
+    ('Morning Star', 'Unit 9', Icons.home_rounded, Color(0xFF4F46E5)),
+    ('Club Member', 'Unit 10', Icons.music_note_rounded, Color(0xFFDB2777)),
+    ('Daily Learner', 'Quick Mix', Icons.flash_on_rounded, Color(0xFFF59E0B)),
+    ('City Champion', 'All 10 Units', Icons.emoji_events_rounded, Color(0xFFB45309)),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final p = playerRepo.profile;
+    final showAr = p.showArabicHelp;
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+      children: [
+        const Text(
+          'Citizen Wallet',
+          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: VentureTheme.ink),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          showAr
+              ? 'هويتك الرقمية، متجر ألوان المدينة، والشارات الـ 12.'
+              : 'Your digital ID card, theme shop, and all 12 badges.',
+          style: const TextStyle(fontSize: 13, color: VentureTheme.inkMuted),
+        ),
+        const SizedBox(height: 16),
+        VentureIdCard(
+          firstName: p.firstName,
+          lastName: p.lastName,
+          countryEn: p.countryEn,
+          countryFlag: p.countryFlag,
+          phone: p.phone,
+          idNumber: p.idNumber,
+          avatarColor: Color(p.avatarColorValue),
+          stamped: p.hasIdCard,
+        ),
+        if (!p.hasIdCard) ...[
+          const SizedBox(height: 12),
+          ElevatedButton.icon(
+            onPressed: onStartUnit1,
+            icon: const Icon(Icons.badge_rounded),
+            label: Text(showAr ? 'احصل على هويتك من الوحدة 1' : 'Get Your ID in Unit 1'),
+          ),
+        ],
+        const SizedBox(height: 18),
+        Row(
+          children: [
+            _MetricCard(label: 'XP', value: '${p.xp}', icon: Icons.bolt_rounded, color: VentureTheme.amber),
+            const SizedBox(width: 8),
+            _MetricCard(label: 'Coins', value: '${p.coins}', icon: Icons.monetization_on_rounded, color: VentureTheme.primary),
+            const SizedBox(width: 8),
+            _MetricCard(label: 'Units', value: '${p.completedUnitIds.length}/10', icon: Icons.flag_rounded, color: VentureTheme.success),
+            const SizedBox(width: 8),
+            _MetricCard(label: 'Level', value: '${p.level}', icon: Icons.military_tech_rounded, color: const Color(0xFF7C3AED)),
+          ],
+        ),
+        const SizedBox(height: 20),
+        Text(
+          showAr ? 'متجر ألوان المدينة (City Themes)' : 'City Theme Shop',
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: VentureTheme.ink),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: VentureTheme.palettes.map((pal) {
+            final unlocked = p.unlockedThemes.contains(pal.id);
+            final active = p.selectedTheme == pal.id;
+            return Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Material(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(18),
+                    onTap: () async {
+                      final ok = await playerRepo.buyOrSelectTheme(pal.id, pal.cost);
+                      if (!ok && context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              showAr
+                                  ? 'تحتاج ${pal.cost} عملة لفتح هذا المظهر!'
+                                  : 'Earn ${pal.cost} coins to unlock ${pal.nameEn}!',
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(
+                          color: active ? pal.primary : VentureTheme.border,
+                          width: active ? 2.5 : 1,
+                        ),
+                      ),
+                      child: Column(
+                        children: [
+                          Container(
+                            height: 28,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              gradient: LinearGradient(colors: [pal.primary, pal.secondary]),
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            showAr ? pal.nameAr : pal.nameEn,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
+                          ),
+                          Text(
+                            active
+                                ? 'ACTIVE'
+                                : unlocked
+                                    ? 'USE'
+                                    : '${pal.cost} coins',
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w900,
+                              color: active ? pal.primary : VentureTheme.inkMuted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: 20),
+        Text(
+          showAr ? 'الشارات (${p.badges.length}/${_badgeMeta.length})' : 'Badges (${p.badges.length}/${_badgeMeta.length})',
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: VentureTheme.ink),
+        ),
+        const SizedBox(height: 10),
+        GridView.count(
+          crossAxisCount: 2,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 8,
+          crossAxisSpacing: 8,
+          childAspectRatio: 2.55,
+          children: _badgeMeta.map((b) {
+            final unlocked = p.badges.contains(b.$1);
+            return Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              decoration: BoxDecoration(
+                color: unlocked ? b.$4.withValues(alpha: 0.1) : const Color(0xFFF1F5F9),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: unlocked ? b.$4.withValues(alpha: 0.45) : VentureTheme.border),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    unlocked ? b.$3 : Icons.lock_outline_rounded,
+                    color: unlocked ? b.$4 : const Color(0xFF94A3B8),
+                    size: 22,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          b.$1,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: unlocked ? VentureTheme.ink : const Color(0xFF64748B),
+                          ),
+                        ),
+                        Text(b.$2, style: const TextStyle(fontSize: 10, color: VentureTheme.inkMuted)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: 22),
+        OutlinedButton.icon(
+          onPressed: () async => playerRepo.resetAll(),
+          icon: const Icon(Icons.restart_alt_rounded),
+          label: Text(showAr ? 'إعادة ضبط التقدم' : 'Reset Demo Progress'),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: VentureTheme.inkMuted,
+            side: const BorderSide(color: VentureTheme.border),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            padding: const EdgeInsets.symmetric(vertical: 14),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _MetricCard extends StatelessWidget {
+  const _MetricCard({
+    required this.label,
+    required this.value,
+    required this.icon,
+    required this.color,
+  });
+
+  final String label;
+  final String value;
+  final IconData icon;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 6),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: VentureTheme.border),
+        ),
+        child: Column(
+          children: [
+            Icon(icon, color: color, size: 20),
+            const SizedBox(height: 2),
+            Text(
+              value,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: VentureTheme.ink),
+            ),
+            Text(
+              label,
+              style: const TextStyle(fontSize: 10, color: VentureTheme.inkMuted, fontWeight: FontWeight.w600),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

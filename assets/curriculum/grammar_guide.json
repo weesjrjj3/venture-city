@@ -1,0 +1,84 @@
+{
+  "rules": [
+    {
+      "unitId": 1,
+      "titleEn": "Verb Be (Present)",
+      "titleAr": "فعل الكينونة في المضارع",
+      "formula": "I am  •  You / We / They are  •  He / She / It is",
+      "exampleEn": "I am Tariq. She is from Jordan.",
+      "exampleAr": "أنا طارق. هي من الأردن."
+    },
+    {
+      "unitId": 2,
+      "titleEn": "This / That / These / Those",
+      "titleAr": "أسماء الإشارة للقريب والبعيد",
+      "formula": "Near: This (1), These (2+)  •  Far: That (1), Those (2+)",
+      "exampleEn": "This is my book. Those are pencils.",
+      "exampleAr": "هذا كتابي. تلك أقلام رصاص."
+    },
+    {
+      "unitId": 3,
+      "titleEn": "Possessive Adjectives",
+      "titleAr": "صفات الملكية",
+      "formula": "my • your • his • her • our • their",
+      "exampleEn": "Her name is Mona. Their car is blue.",
+      "exampleAr": "اسمها منى. سيارتهم زرقاء."
+    },
+    {
+      "unitId": 4,
+      "titleEn": "Have / Has for Health",
+      "titleAr": "وصف الأعراض الصحية",
+      "formula": "I / You / We / They have  •  He / She / It has",
+      "exampleEn": "I have a headache. He has a fever.",
+      "exampleAr": "عندي صداع. هو لديه حمى."
+    },
+    {
+      "unitId": 5,
+      "titleEn": "Prepositions of Place",
+      "titleAr": "حروف جر المكان",
+      "formula": "next to • across from • between • on the corner of",
+      "exampleEn": "The bank is next to the pharmacy.",
+      "exampleAr": "البنك بجانب الصيدلية."
+    },
+    {
+      "unitId": 6,
+      "titleEn": "Time Prepositions (at / on)",
+      "titleAr": "حروف جر الوقت والأيام",
+      "formula": "on + Day (Monday)  •  at + Exact Time (8:30)",
+      "exampleEn": "The bus arrives on Tuesday at 8:30.",
+      "exampleAr": "تصل الحافلة يوم الثلاثاء الساعة 8:30."
+    },
+    {
+      "unitId": 7,
+      "titleEn": "Asking Prices (How much)",
+      "titleAr": "السؤال عن الأسعار",
+      "formula": "How much is + singular?  •  How much are + plural?",
+      "exampleEn": "How much is the milk? How much are the eggs?",
+      "exampleAr": "كم سعر الحليب؟ كم سعر البيض؟"
+    },
+    {
+      "unitId": 8,
+      "titleEn": "Simple Present (Does / Doesn't)",
+      "titleAr": "المضارع البسيط للوظائف",
+      "formula": "Does he/she work?  →  Yes, he does. / No, he doesn't.",
+      "exampleEn": "Does Leo fix cars? Yes, he does.",
+      "exampleAr": "هل يصلح ليو السيارات؟ نعم، يفعل."
+    },
+    {
+      "unitId": 9,
+      "titleEn": "Present Continuous",
+      "titleAr": "المضارع المستمر (الآن)",
+      "formula": "am / is / are + verb-ing",
+      "exampleEn": "He is cooking. They are cleaning.",
+      "exampleAr": "هو يطبخ الآن. هم ينظفون الآن."
+    },
+    {
+      "unitId": 10,
+      "titleEn": "Like / Likes + to + verb",
+      "titleAr": "التعبير عن الهوايات",
+      "formula": "I / You / We / They like to...  •  He / She likes to...",
+      "exampleEn": "I like to read. She likes to play guitar.",
+      "exampleAr": "أحب القراءة. هي تحب العزف على الجيتار."
+    }
+  ]
+}

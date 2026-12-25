@@ -1,0 +1,135 @@
+{
+  "unitId": 8,
+  "titleEn": "Shop Smart Plaza",
+  "titleAr": "مجمع شوب سمارت",
+  "npcName": "Manager Sam",
+  "tasks": [
+    {
+      "id": "receptionist",
+      "workerName": "Nadia",
+      "jobEn": "Receptionist",
+      "jobAr": "موظفة استقبال",
+      "actionEn": "She answers the phone.",
+      "actionAr": "هي ترد على الهاتف.",
+      "placeEn": "Office",
+      "placeAr": "المكتب",
+      "icon": "support_agent",
+      "colorHex": "0xFF0284C7"
+    },
+    {
+      "id": "cashier",
+      "workerName": "Lina",
+      "jobEn": "Cashier",
+      "jobAr": "أمينة صندوق (كاشير)",
+      "actionEn": "She counts money.",
+      "actionAr": "هي تعدّ النقود.",
+      "placeEn": "Checkout",
+      "placeAr": "منطقة الدفع",
+      "icon": "point_of_sale",
+      "colorHex": "0xFF16A34A"
+    },
+    {
+      "id": "mechanic",
+      "workerName": "Leo",
+      "jobEn": "Mechanic",
+      "jobAr": "ميكانيكي",
+      "actionEn": "He fixes cars.",
+      "actionAr": "هو يصلح السيارات.",
+      "placeEn": "Auto Repair",
+      "placeAr": "ورشة السيارات",
+      "icon": "build",
+      "colorHex": "0xFFEA580C"
+    },
+    {
+      "id": "salesperson",
+      "workerName": "Sara",
+      "jobEn": "Salesperson",
+      "jobAr": "بائعة",
+      "actionEn": "She sells clothes.",
+      "actionAr": "هي تبيع الملابس.",
+      "placeEn": "Fashion Store",
+      "placeAr": "متجر الملابس",
+      "icon": "checkroom",
+      "colorHex": "0xFFDB2777"
+    },
+    {
+      "id": "server",
+      "workerName": "Eduardo",
+      "jobEn": "Server",
+      "jobAr": "نادل",
+      "actionEn": "He serves food.",
+      "actionAr": "هو يقدّم الطعام.",
+      "placeEn": "Food Court",
+      "placeAr": "ردهة الطعام",
+      "icon": "restaurant",
+      "colorHex": "0xFFD97706"
+    },
+    {
+      "id": "custodian",
+      "workerName": "Tim",
+      "jobEn": "Custodian",
+      "jobAr": "عامل نظافة",
+      "actionEn": "He cleans buildings.",
+      "actionAr": "هو ينظف المباني.",
+      "placeEn": "Main Hall",
+      "placeAr": "البهو الرئيسي",
+      "icon": "cleaning_services",
+      "colorHex": "0xFF7C3AED"
+    }
+  ],
+  "bossChecks": [
+    {
+      "questionEn": "Does Leo fix cars?",
+      "questionAr": "هل ليو يصلح السيارات؟",
+      "answerYes": true,
+      "correctReply": "Yes, he does.",
+      "wrongReply": "No, he doesn't.",
+      "hintEn": "Leo works at Auto Repair.",
+      "hintAr": "ليو يعمل في ورشة السيارات."
+    },
+    {
+      "questionEn": "Does Lina serve food?",
+      "questionAr": "هل لينا تقدّم الطعام؟",
+      "answerYes": false,
+      "correctReply": "No, she doesn't.",
+      "wrongReply": "Yes, she does.",
+      "hintEn": "Lina is a cashier. She counts money!",
+      "hintAr": "لينا كاشير، هي تعدّ النقود!"
+    },
+    {
+      "questionEn": "Does Nadia answer the phone?",
+      "questionAr": "هل نادية ترد على الهاتف؟",
+      "answerYes": true,
+      "correctReply": "Yes, she does.",
+      "wrongReply": "No, she doesn't.",
+      "hintEn": "Nadia is the office receptionist.",
+      "hintAr": "نادية موظفة الاستقبال في المكتب."
+    },
+    {
+      "questionEn": "Does Eduardo clean buildings?",
+      "questionAr": "هل إدواردو ينظف المباني؟",
+      "answerYes": false,
+      "correctReply": "No, he doesn't.",
+      "wrongReply": "Yes, he does.",
+      "hintEn": "Eduardo is a server. He serves food!",
+      "hintAr": "إدواردو نادل، هو يقدّم الطعام!"
+    },
+    {
+      "questionEn": "Does Sara sell clothes?",
+      "questionAr": "هل سارة تبيع الملابس؟",
+      "answerYes": true,
+      "correctReply": "Yes, she does.",
+      "wrongReply": "No, she doesn't.",
+      "hintEn": "Sara works at the Fashion Store.",
+      "hintAr": "سارة تعمل في متجر الملابس."
+    }
+  ],
+  "vocab": [
+    {"en": "receptionist", "ar": "موظف استقبال", "example": "The receptionist answers the phone.", "exampleAr": "موظف الاستقبال يرد على الهاتف."},
+    {"en": "cashier", "ar": "كاشير / أمين صندوق", "example": "The cashier counts money.", "exampleAr": "الكاشير يعدّ النقود."},
+    {"en": "mechanic", "ar": "ميكانيكي", "example": "A mechanic fixes cars.", "exampleAr": "الميكانيكي يصلح السيارات."},
+    {"en": "salesperson", "ar": "بائع / بائعة", "example": "The salesperson sells clothes.", "exampleAr": "البائعة تبيع الملابس."},
+    {"en": "server", "ar": "نادل", "example": "The server serves food.", "exampleAr": "النادل يقدّم الطعام."},
+    {"en": "custodian", "ar": "عامل نظافة وصيانة", "example": "The custodian cleans buildings.", "exampleAr": "عامل النظافة ينظف المباني."}
+  ]
+}

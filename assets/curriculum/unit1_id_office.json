@@ -1,0 +1,115 @@
+{
+  "unitId": 1,
+  "titleEn": "Citizen ID Office",
+  "titleAr": "مكتب إصدار الهوية",
+  "npcName": "Officer Maya",
+  "npcRole": "Registration Officer",
+  "steps": [
+    {
+      "id": "greet",
+      "type": "dialogue",
+      "promptEn": "Welcome to Venture City! I'm Officer Maya. How are you today?",
+      "promptAr": "أهلاً بك في مدينة فينتشر! أنا الضابطة مايا. كيف حالك اليوم؟",
+      "options": [
+        {
+          "textEn": "Hi! I'm great, thank you.",
+          "textAr": "مرحباً! أنا بخير، شكراً لك.",
+          "isCorrect": true,
+          "reactionEn": "Awesome energy! Let's get your Citizen ID Card ready.",
+          "reactionAr": "طاقة رائعة! هيا نجهّز بطاقة هويتك."
+        },
+        {
+          "textEn": "My phone number is blue.",
+          "textAr": "رقم هاتفي هو أزرق.",
+          "isCorrect": false,
+          "reactionEn": "Haha, a blue phone number sounds cool, but let's try a greeting first!",
+          "reactionAr": "هههه رقم هاتف أزرق؟ فكرة طريفة، لكن جرب تحية أولاً!"
+        },
+        {
+          "textEn": "Good morning, I'm here for my ID.",
+          "textAr": "صباح الخير، جئت لاستلام هويتي.",
+          "isCorrect": true,
+          "reactionEn": "Polite and clear! Right this way.",
+          "reactionAr": "أسلوب مهذب وواضح! تفضل من هنا."
+        }
+      ]
+    },
+    {
+      "id": "listen_phone",
+      "type": "listening",
+      "promptEn": "Tap the speaker and pick the phone number you hear on the desk ticket.",
+      "promptAr": "اضغط على السماعة واختر رقم الهاتف الذي تسمعه على التذكرة.",
+      "audioText": "My phone number is five five five, zero one four eight.",
+      "options": [
+        {
+          "textEn": "(201) 555-0148",
+          "textAr": "الرقم الصحيح",
+          "isCorrect": true,
+          "reactionEn": "Sharp ears! You caught every digit.",
+          "reactionAr": "أذن حادة! التقطت كل رقم بدقة."
+        },
+        {
+          "textEn": "(201) 555-0418",
+          "textAr": "تحقق من ترتيب الرقمين 1 و 4",
+          "isCorrect": false,
+          "reactionEn": "So close! Listen carefully to 'one four eight'.",
+          "reactionAr": "قريب جداً! استمع جيداً لـ one four eight."
+        },
+        {
+          "textEn": "(201) 555-0194",
+          "textAr": "رقم مختلف",
+          "isCorrect": false,
+          "reactionEn": "Oops! That's the coffee shop number. Try again!",
+          "reactionAr": "أوبس! هذا رقم المقهى. حاول مرة أخرى!"
+        }
+      ]
+    },
+    {
+      "id": "grammar_check",
+      "type": "dialogue",
+      "promptEn": "Quick check before I print your card: which sentence introduces your friend correctly?",
+      "promptAr": "تحقق سريع قبل طباعة بطاقتك: أي جملة تقدّم صديقك بشكل صحيح؟",
+      "options": [
+        {
+          "textEn": "He am from Egypt.",
+          "textAr": "صياغة خاطئة مع He",
+          "isCorrect": false,
+          "reactionEn": "Almost! Remember: 'I am', 'He is', 'She is'.",
+          "reactionAr": "قريب! تذكّر القاعدة: I am و He is و She is."
+        },
+        {
+          "textEn": "His name is Omar. He is from Egypt.",
+          "textAr": "اسمه عمر. هو من مصر.",
+          "isCorrect": true,
+          "reactionEn": "Perfect grammar! You nailed 'His' and 'He is'.",
+          "reactionAr": "قواعد ممتازة! أتقنت His و He is."
+        },
+        {
+          "textEn": "My name are Omar.",
+          "textAr": "استخدام are غير مناسب هنا",
+          "isCorrect": false,
+          "reactionEn": "Wait a second — one name uses 'is', not 'are'!",
+          "reactionAr": "انتظر لحظة — الاسم المفرد يأخذ is وليس are!"
+        }
+      ]
+    }
+  ],
+  "countries": [
+    {"nameEn": "Saudi Arabia", "nameAr": "السعودية", "flag": "🇸🇦"},
+    {"nameEn": "Egypt", "nameAr": "مصر", "flag": "🇪🇬"},
+    {"nameEn": "Jordan", "nameAr": "الأردن", "flag": "🇯🇴"},
+    {"nameEn": "UAE", "nameAr": "الإمارات", "flag": "🇦🇪"},
+    {"nameEn": "Morocco", "nameAr": "المغرب", "flag": "🇲🇦"},
+    {"nameEn": "Yemen", "nameAr": "اليمن", "flag": "🇾🇪"},
+    {"nameEn": "Iraq", "nameAr": "العراق", "flag": "🇮🇶"},
+    {"nameEn": "United States", "nameAr": "الولايات المتحدة", "flag": "🇺🇸"}
+  ],
+  "vocab": [
+    {"en": "first name", "ar": "الاسم الأول", "example": "My first name is Ali.", "exampleAr": "اسمي الأول علي."},
+    {"en": "last name", "ar": "اسم العائلة", "example": "Her last name is Hassan.", "exampleAr": "اسم عائلتها حسن."},
+    {"en": "phone number", "ar": "رقم الهاتف", "example": "What is your phone number?", "exampleAr": "ما رقم هاتفك؟"},
+    {"en": "country", "ar": "الدولة / البلد", "example": "What country are you from?", "exampleAr": "من أي بلد أنت؟"},
+    {"en": "address", "ar": "العنوان", "example": "Write your address on the form.", "exampleAr": "اكتب عنوانك في الاستمارة."},
+    {"en": "ID card", "ar": "بطاقة الهوية", "example": "Here is your new ID card!", "exampleAr": "تفضل بطاقة هويتك الجديدة!"}
+  ]
+}
