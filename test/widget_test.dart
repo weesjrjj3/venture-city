@@ -7,8 +7,18 @@ import 'package:venture_city/data/services/storage_service.dart';
 import 'package:venture_city/main.dart';
 
 class _FakeSpeechService implements SpeechService {
+  int speakCalls = 0;
+  final List<String> sfxPlayed = [];
+
   @override
-  Future<void> speak(String text, {double rate = 0.92}) async {}
+  Future<void> speak(String text, {double rate = 0.92}) async {
+    speakCalls++;
+  }
+
+  @override
+  Future<void> playSfx(String type) async {
+    sfxPlayed.add(type);
+  }
 
   @override
   void stop() {}
@@ -136,5 +146,32 @@ void main() {
     expect(repo.profile.coins, greaterThanOrEqualTo(120));
     expect(await repo.buyOrSelectTheme('sunset', 120), isTrue);
     expect(repo.profile.selectedTheme, 'sunset');
+  });
+
+  testWidgets('Citizen Wallet shows Audio & Voice settings and test button works',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1280, 2400);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final speech = _FakeSpeechService();
+    final repos = await _setupRepos(tester);
+    await tester.pumpWidget(VentureCityApp(
+      curriculumRepository: repos.curriculum,
+      playerRepository: repos.player,
+      speechService: speech,
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('الهوية'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('جرّب الصوت والنطق الآن'), findsOneWidget);
+    await tester.tap(find.text('جرّب الصوت والنطق الآن'));
+    await tester.pumpAndSettle();
+
+    expect(speech.speakCalls, 1);
+    expect(speech.sfxPlayed, contains('success'));
   });
 }

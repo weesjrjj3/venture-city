@@ -11,6 +11,8 @@ class PlayerProfile {
     this.coins = 20,
     this.streakDays = 1,
     this.showArabicHelp = true,
+    this.soundEffectsEnabled = true,
+    this.slowSpeech = false,
     this.selectedTheme = 'ocean',
     this.unlockedThemes = const ['ocean'],
     this.completedUnitIds = const [],
@@ -31,6 +33,8 @@ class PlayerProfile {
   final int coins;
   final int streakDays;
   final bool showArabicHelp;
+  final bool soundEffectsEnabled;
+  final bool slowSpeech;
   final String selectedTheme;
   final List<String> unlockedThemes;
   final List<int> completedUnitIds;
@@ -58,6 +62,8 @@ class PlayerProfile {
     int? coins,
     int? streakDays,
     bool? showArabicHelp,
+    bool? soundEffectsEnabled,
+    bool? slowSpeech,
     String? selectedTheme,
     List<String>? unlockedThemes,
     List<int>? completedUnitIds,
@@ -78,6 +84,8 @@ class PlayerProfile {
       coins: coins ?? this.coins,
       streakDays: streakDays ?? this.streakDays,
       showArabicHelp: showArabicHelp ?? this.showArabicHelp,
+      soundEffectsEnabled: soundEffectsEnabled ?? this.soundEffectsEnabled,
+      slowSpeech: slowSpeech ?? this.slowSpeech,
       selectedTheme: selectedTheme ?? this.selectedTheme,
       unlockedThemes: unlockedThemes ?? this.unlockedThemes,
       completedUnitIds: completedUnitIds ?? this.completedUnitIds,
@@ -100,6 +108,8 @@ class PlayerProfile {
         'coins': coins,
         'streakDays': streakDays,
         'showArabicHelp': showArabicHelp,
+        'soundEffectsEnabled': soundEffectsEnabled,
+        'slowSpeech': slowSpeech,
         'selectedTheme': selectedTheme,
         'unlockedThemes': unlockedThemes,
         'completedUnitIds': completedUnitIds,
@@ -122,6 +132,8 @@ class PlayerProfile {
       coins: (json['coins'] as int?) ?? 20,
       streakDays: (json['streakDays'] as int?) ?? 1,
       showArabicHelp: (json['showArabicHelp'] as bool?) ?? true,
+      soundEffectsEnabled: (json['soundEffectsEnabled'] as bool?) ?? true,
+      slowSpeech: (json['slowSpeech'] as bool?) ?? false,
       selectedTheme: (json['selectedTheme'] as String?) ?? 'ocean',
       unlockedThemes: (json['unlockedThemes'] as List<dynamic>?)
               ?.map((e) => e as String)

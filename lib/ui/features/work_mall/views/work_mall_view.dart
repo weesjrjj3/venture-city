@@ -265,7 +265,17 @@ class _WorkMallViewState extends State<WorkMallView> {
                 borderRadius: BorderRadius.circular(16),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(16),
-                  onTap: used ? null : () => _vm.guessJob(job.id),
+                  onTap: used
+                      ? null
+                      : () {
+                          final prevCount = _vm.matchedIds.length;
+                          _vm.guessJob(job.id);
+                          if (widget.playerRepository.profile.soundEffectsEnabled) {
+                            widget.speechService.playSfx(
+                              _vm.matchedIds.length > prevCount ? 'success' : 'wrong',
+                            );
+                          }
+                        },
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     decoration: BoxDecoration(
@@ -421,7 +431,14 @@ class _WorkMallViewState extends State<WorkMallView> {
           children: [
             Expanded(
               child: ElevatedButton(
-                onPressed: picked == null ? () => _vm.answerBoss(true) : null,
+                onPressed: picked == null
+                    ? null
+                    : () {
+                        _vm.answerBoss(true);
+                        if (widget.playerRepository.profile.soundEffectsEnabled) {
+                          widget.speechService.playSfx(_vm.bossAnswerCorrect ? 'success' : 'wrong');
+                        }
+                      },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: VentureTheme.success,
                   padding: const EdgeInsets.symmetric(vertical: 18),
@@ -432,7 +449,14 @@ class _WorkMallViewState extends State<WorkMallView> {
             const SizedBox(width: 12),
             Expanded(
               child: ElevatedButton(
-                onPressed: picked == null ? () => _vm.answerBoss(false) : null,
+                onPressed: picked == null
+                    ? null
+                    : () {
+                        _vm.answerBoss(false);
+                        if (widget.playerRepository.profile.soundEffectsEnabled) {
+                          widget.speechService.playSfx(_vm.bossAnswerCorrect ? 'success' : 'wrong');
+                        }
+                      },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: VentureTheme.coral,
                   padding: const EdgeInsets.symmetric(vertical: 18),

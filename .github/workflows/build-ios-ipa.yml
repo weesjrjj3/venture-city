@@ -53,11 +53,11 @@ jobs:
       - name: Publish GitHub Release with IPA
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v2.0.0-latest' }}
-          name: Venture City iOS (Unsigned IPA)
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v2.1.0-latest' }}
+          name: Venture City v2.1 iOS (Native Voice + SFX)
           body: |
-            **Venture City v2.0** — All 10 life-skills English simulations playable!
+            **Venture City v2.1** — All 10 life-skills English simulations playable + **native iOS voice (`AVSpeechSynthesizer`)**, **slow-speech mode (`0.68x`)**, and **game sound effects**!
 
-            Download `VentureCity-unsigned.ipa` below and sideload it onto your iPhone/iPad using **Sideloadly**, **AltStore**, **SideStore**, or **TrollStore** (note: this build is unsigned because Apple Developer signing certificates are not stored in the repository).
+            Download `VentureCity-unsigned.ipa` below and sideload it onto your iPhone/iPad using **Sideloadly**, **AltStore**, **SideStore**, or **TrollStore**.
           files: VentureCity-unsigned.ipa
           make_latest: "true"

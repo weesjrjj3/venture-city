@@ -39,6 +39,18 @@ class PlayerRepository extends ChangeNotifier {
     await _save();
   }
 
+  Future<void> toggleSoundEffects() async {
+    _profile = _profile.copyWith(
+      soundEffectsEnabled: !_profile.soundEffectsEnabled,
+    );
+    await _save();
+  }
+
+  Future<void> toggleSlowSpeech() async {
+    _profile = _profile.copyWith(slowSpeech: !_profile.slowSpeech);
+    await _save();
+  }
+
   Future<void> toggleMasteredWord(String word) async {
     final list = [..._profile.masteredWords];
     if (list.contains(word)) {

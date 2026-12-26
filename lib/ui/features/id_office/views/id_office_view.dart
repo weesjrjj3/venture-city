@@ -273,7 +273,12 @@ class _IdOfficeViewState extends State<IdOfficeView> {
               borderRadius: BorderRadius.circular(18),
               child: InkWell(
                 borderRadius: BorderRadius.circular(18),
-                onTap: () => _vm.pickOption(opt),
+                onTap: () {
+                  _vm.pickOption(opt);
+                  if (widget.playerRepository.profile.soundEffectsEnabled) {
+                    widget.speechService.playSfx(opt.isCorrect ? 'success' : 'wrong');
+                  }
+                },
                 child: Container(
                   padding: const EdgeInsets.all(15),
                   decoration: BoxDecoration(
@@ -483,7 +488,14 @@ class _IdOfficeViewState extends State<IdOfficeView> {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton.icon(
-            onPressed: _vm.canSubmitCard ? _vm.issueIdCard : null,
+            onPressed: _vm.canSubmitCard
+                ? () async {
+                    await _vm.issueIdCard();
+                    if (widget.playerRepository.profile.soundEffectsEnabled) {
+                      await widget.speechService.playSfx('stamp');
+                    }
+                  }
+                : null,
             icon: const Icon(Icons.verified_rounded),
             label: Text(
               showAr ? 'اعتماد وإصدار البطاقة!' : 'Stamp & Issue My ID Card!',

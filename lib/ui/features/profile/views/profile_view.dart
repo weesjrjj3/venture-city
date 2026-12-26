@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../data/repositories/player_repository.dart';
+import '../../../../data/services/speech_service.dart';
 import '../../../core/theme.dart';
 import '../../../core/widgets/id_card_widget.dart';
 
@@ -7,10 +8,12 @@ class ProfileView extends StatelessWidget {
   const ProfileView({
     super.key,
     required this.playerRepo,
+    required this.speechService,
     required this.onStartUnit1,
   });
 
   final PlayerRepository playerRepo;
+  final SpeechService speechService;
   final VoidCallback onStartUnit1;
 
   static const _badgeMeta = [
@@ -43,8 +46,8 @@ class ProfileView extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           showAr
-              ? 'هويتك الرقمية، متجر ألوان المدينة، والشارات الـ 12.'
-              : 'Your digital ID card, theme shop, and all 12 badges.',
+              ? 'هويتك الرقمية، إعدادات الصوت، متجر ألوان المدينة، والشارات الـ 12.'
+              : 'Your digital ID, audio settings, theme shop, and all 12 badges.',
           style: const TextStyle(fontSize: 13, color: VentureTheme.inkMuted),
         ),
         const SizedBox(height: 16),
@@ -79,6 +82,84 @@ class ProfileView extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 20),
+        // Audio & Voice Settings Card
+        Material(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          child: Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: VentureTheme.border),
+            ),
+            child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.volume_up_rounded, color: VentureTheme.primary, size: 22),
+                  const SizedBox(width: 8),
+                  Text(
+                    showAr ? 'الصوت والنطق (Audio)' : 'Audio & Voice',
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  showAr ? 'المؤثرات الصوتية' : 'Sound Effects',
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                ),
+                subtitle: Text(
+                  showAr ? 'نغمات عند الإجابات الصحيحة والعملات' : 'Chimes for answers, coins & stamps',
+                  style: const TextStyle(fontSize: 12, color: VentureTheme.inkMuted),
+                ),
+                value: p.soundEffectsEnabled,
+                onChanged: (_) => playerRepo.toggleSoundEffects(),
+              ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  showAr ? 'النطق البطيء افتراضياً 🐢' : 'Slow English Voice 🐢',
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                ),
+                subtitle: Text(
+                  showAr ? 'مفيد للمبتدئين لالتقاط كل كلمة بوضوح' : 'Speaks at 0.68x speed for beginners',
+                  style: const TextStyle(fontSize: 12, color: VentureTheme.inkMuted),
+                ),
+                value: p.slowSpeech,
+                onChanged: (_) => playerRepo.toggleSlowSpeech(),
+              ),
+              const SizedBox(height: 6),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: () async {
+                    if (p.soundEffectsEnabled) {
+                      await speechService.playSfx('success');
+                    }
+                    await speechService.speak(
+                      'Welcome to Venture City, ${p.displayName}! Voice audio is working great.',
+                      rate: p.slowSpeech ? 0.68 : 0.92,
+                    );
+                  },
+                  icon: const Icon(Icons.play_arrow_rounded),
+                  label: Text(
+                    showAr ? 'جرّب الصوت والنطق الآن' : 'Test Voice & Chime',
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    padding: const EdgeInsets.symmetric(vertical: 11),
+                  ),
+                ),
+              ),
+            ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 20),
         Text(
           showAr ? 'متجر ألوان المدينة (City Themes)' : 'City Theme Shop',
           style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: VentureTheme.ink),
@@ -98,7 +179,14 @@ class ProfileView extends StatelessWidget {
                     borderRadius: BorderRadius.circular(18),
                     onTap: () async {
                       final ok = await playerRepo.buyOrSelectTheme(pal.id, pal.cost);
+                      if (ok && p.soundEffectsEnabled) {
+                        await speechService.playSfx('coin');
+                      }
                       if (!ok && context.mounted) {
+                        if (p.soundEffectsEnabled) {
+                          await speechService.playSfx('wrong');
+                        }
+                        if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text(

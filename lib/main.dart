@@ -268,6 +268,7 @@ class _VentureHomeShellState extends State<VentureHomeShell> {
                               ),
                               ProfileView(
                                 playerRepo: widget.playerRepository,
+                                speechService: widget.speechService,
                                 onStartUnit1: _openUnit1ById,
                               ),
                             ],

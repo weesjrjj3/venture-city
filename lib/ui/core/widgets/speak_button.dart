@@ -10,6 +10,8 @@ class SpeakButton extends StatefulWidget {
     this.label,
     this.compact = false,
     this.color,
+    this.showSlowOption = true,
+    this.defaultSlow = false,
   });
 
   final String text;
@@ -17,6 +19,8 @@ class SpeakButton extends StatefulWidget {
   final String? label;
   final bool compact;
   final Color? color;
+  final bool showSlowOption;
+  final bool defaultSlow;
 
   @override
   State<SpeakButton> createState() => _SpeakButtonState();
@@ -32,9 +36,9 @@ class _SpeakButtonState extends State<SpeakButton>
     super.initState();
     _pulse = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 550),
-      lowerBound: 0.92,
-      upperBound: 1.08,
+      duration: const Duration(milliseconds: 520),
+      lowerBound: 0.93,
+      upperBound: 1.07,
     );
   }
 
@@ -44,11 +48,11 @@ class _SpeakButtonState extends State<SpeakButton>
     super.dispose();
   }
 
-  Future<void> _handleTap() async {
+  Future<void> _speak({required bool slow}) async {
     setState(() => _speaking = true);
     _pulse.repeat(reverse: true);
-    await widget.speechService.speak(widget.text);
-    await Future<void>.delayed(const Duration(milliseconds: 650));
+    await widget.speechService.speak(widget.text, rate: slow ? 0.68 : 0.92);
+    await Future<void>.delayed(Duration(milliseconds: slow ? 850 : 600));
     if (!mounted) return;
     _pulse.stop();
     _pulse.reset();
@@ -58,18 +62,18 @@ class _SpeakButtonState extends State<SpeakButton>
   @override
   Widget build(BuildContext context) {
     final accent = widget.color ?? VentureTheme.primary;
-    return ScaleTransition(
+    final mainBtn = ScaleTransition(
       scale: _speaking ? _pulse : const AlwaysStoppedAnimation(1.0),
       child: Material(
-        color: accent.withValues(alpha: _speaking ? 0.18 : 0.1),
+        color: accent.withValues(alpha: _speaking ? 0.19 : 0.11),
         borderRadius: BorderRadius.circular(14),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
-          onTap: _handleTap,
+          onTap: () => _speak(slow: widget.defaultSlow),
           child: Padding(
             padding: widget.compact
                 ? const EdgeInsets.all(8)
-                : const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                : const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -85,7 +89,7 @@ class _SpeakButtonState extends State<SpeakButton>
                     style: TextStyle(
                       color: accent,
                       fontWeight: FontWeight.w700,
-                      fontSize: 14,
+                      fontSize: 13.5,
                     ),
                   ),
                 ],
@@ -94,6 +98,38 @@ class _SpeakButtonState extends State<SpeakButton>
           ),
         ),
       ),
+    );
+
+    if (widget.compact || !widget.showSlowOption) {
+      return mainBtn;
+    }
+
+    return Wrap(
+      spacing: 8,
+      runSpacing: 6,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        mainBtn,
+        Material(
+          color: const Color(0xFFF1F5F9),
+          borderRadius: BorderRadius.circular(14),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: () => _speak(slow: true),
+            child: const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              child: Text(
+                '🐢 Slow',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  color: VentureTheme.inkMuted,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
