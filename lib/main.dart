@@ -1,12 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'data/repositories/curriculum_repository.dart';
 import 'data/repositories/player_repository.dart';
+import 'data/services/notification_service.dart';
 import 'data/services/speech_service.dart';
 import 'domain/models/city_unit.dart';
 import 'ui/core/theme.dart';
 import 'ui/core/widgets/character_avatar.dart';
 import 'ui/features/city_map/view_models/city_map_view_model.dart';
 import 'ui/features/city_map/views/city_map_view.dart';
+import 'ui/features/grammar_lab/views/grammar_lab_view.dart';
 import 'ui/features/id_office/views/id_office_view.dart';
 import 'ui/features/missions/views/clinic_and_town_views.dart';
 import 'ui/features/missions/views/quick_mix_view.dart';
@@ -23,6 +25,7 @@ void main() {
     curriculumRepository: CurriculumRepository(),
     playerRepository: PlayerRepository(),
     speechService: SpeechService(),
+    notificationService: NotificationService(),
   ));
 }
 
@@ -32,11 +35,13 @@ class VentureCityApp extends StatelessWidget {
     required this.curriculumRepository,
     required this.playerRepository,
     required this.speechService,
+    this.notificationService,
   });
 
   final CurriculumRepository curriculumRepository;
   final PlayerRepository playerRepository;
   final SpeechService speechService;
+  final NotificationService? notificationService;
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +56,7 @@ class VentureCityApp extends StatelessWidget {
             curriculumRepository: curriculumRepository,
             playerRepository: playerRepository,
             speechService: speechService,
+            notificationService: notificationService ?? NotificationService(),
           ),
         );
       },
@@ -64,11 +70,13 @@ class VentureHomeShell extends StatefulWidget {
     required this.curriculumRepository,
     required this.playerRepository,
     required this.speechService,
+    required this.notificationService,
   });
 
   final CurriculumRepository curriculumRepository;
   final PlayerRepository playerRepository;
   final SpeechService speechService;
+  final NotificationService notificationService;
 
   @override
   State<VentureHomeShell> createState() => _VentureHomeShellState();
@@ -150,6 +158,24 @@ class _VentureHomeShellState extends State<VentureHomeShell> {
     );
   }
 
+  Future<void> _openGrammarLabForUnitId(int unitId) async {
+    final unit = _cityVm.units.where((u) => u.id == unitId).firstOrNull;
+    final lesson = await widget.curriculumRepository.loadGrammarLessonForUnit(unitId);
+    if (!mounted || lesson == null) return;
+    final accent = unit != null ? Color(unit.colorValue) : VentureTheme.primary;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => GrammarLabView(
+          lesson: lesson,
+          accentColor: accent,
+          playerRepository: widget.playerRepository,
+          speechService: widget.speechService,
+          onStartSimulation: unit != null ? () => _openUnit(unit) : null,
+        ),
+      ),
+    );
+  }
+
   void _openQuickMix() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -188,22 +214,14 @@ class _VentureHomeShellState extends State<VentureHomeShell> {
                     color: palette.primary,
                     borderRadius: BorderRadius.circular(11),
                   ),
-                  child: const Icon(
-                    Icons.location_city_rounded,
-                    color: Colors.white,
-                    size: 20,
-                  ),
+                  child: const Icon(Icons.location_city_rounded, color: Colors.white, size: 20),
                 ),
                 const SizedBox(width: 8),
                 const Flexible(
                   child: Text(
                     'Venture City',
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w900,
-                      fontSize: 18,
-                      color: VentureTheme.ink,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.w900, fontSize: 18, color: VentureTheme.ink),
                   ),
                 ),
               ],
@@ -258,6 +276,7 @@ class _VentureHomeShellState extends State<VentureHomeShell> {
                                 playerRepo: widget.playerRepository,
                                 speechService: widget.speechService,
                                 onOpenUnit: _openUnit,
+                                onOpenGrammarLab: (u) => _openGrammarLabForUnitId(u.id),
                                 onOpenQuickMix: _openQuickMix,
                               ),
                               VocabDeckView(
@@ -265,10 +284,12 @@ class _VentureHomeShellState extends State<VentureHomeShell> {
                                 grammarRules: _cityVm.grammarRules,
                                 playerRepo: widget.playerRepository,
                                 speechService: widget.speechService,
+                                onOpenGrammarUnit: _openGrammarLabForUnitId,
                               ),
                               ProfileView(
                                 playerRepo: widget.playerRepository,
                                 speechService: widget.speechService,
+                                notificationService: widget.notificationService,
                                 onStartUnit1: _openUnit1ById,
                               ),
                             ],

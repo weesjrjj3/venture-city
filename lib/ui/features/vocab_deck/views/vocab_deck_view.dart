@@ -13,12 +13,14 @@ class VocabDeckView extends StatefulWidget {
     required this.grammarRules,
     required this.playerRepo,
     required this.speechService,
+    this.onOpenGrammarUnit,
   });
 
   final List<VocabCard> vocab;
   final List<GrammarRule> grammarRules;
   final PlayerRepository playerRepo;
   final SpeechService speechService;
+  final void Function(int unitId)? onOpenGrammarUnit;
 
   @override
   State<VocabDeckView> createState() => _VocabDeckViewState();
@@ -294,6 +296,24 @@ class _VocabDeckViewState extends State<VocabDeckView> {
                     Text(r.exampleEn, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                     if (showAr)
                       Text(r.exampleAr, style: const TextStyle(fontSize: 12, color: VentureTheme.inkMuted)),
+                    if (widget.onOpenGrammarUnit != null) ...[
+                      const SizedBox(height: 10),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: () => widget.onOpenGrammarUnit!(r.unitId),
+                          icon: const Icon(Icons.extension_rounded, size: 18),
+                          label: Text(
+                            showAr
+                                ? 'افتح الشرح التفاعلي + تركيب الجمل'
+                                : 'Open Interactive Grammar Lab',
+                          ),
+                          style: OutlinedButton.styleFrom(
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                          ),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),

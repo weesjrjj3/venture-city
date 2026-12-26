@@ -1,5 +1,6 @@
 import '../../domain/models/city_unit.dart';
 import '../../domain/models/dialogue_mission.dart';
+import '../../domain/models/grammar_master_lesson.dart';
 import '../../domain/models/grammar_rule.dart';
 import '../../domain/models/work_task.dart';
 import '../services/curriculum_service.dart';
@@ -15,6 +16,7 @@ class CurriculumRepository {
   WorkMallMission? _cachedUnit8;
   Map<String, dynamic>? _cachedAllUnits;
   List<GrammarRule>? _cachedGrammar;
+  List<GrammarMasterLesson>? _cachedMasterLessons;
 
   Future<List<CityUnit>> loadCityUnits() async {
     if (_cachedUnits != null) return _cachedUnits!;
@@ -52,6 +54,23 @@ class CurriculumRepository {
         .map((e) => GrammarRule.fromJson(e as Map<String, dynamic>))
         .toList();
     return _cachedGrammar!;
+  }
+
+  Future<List<GrammarMasterLesson>> loadGrammarMasterLessons() async {
+    if (_cachedMasterLessons != null) return _cachedMasterLessons!;
+    final json = await _service.loadJsonAsset('assets/curriculum/grammar_masterclass.json');
+    _cachedMasterLessons = (json['lessons'] as List<dynamic>)
+        .map((e) => GrammarMasterLesson.fromJson(e as Map<String, dynamic>))
+        .toList();
+    return _cachedMasterLessons!;
+  }
+
+  Future<GrammarMasterLesson?> loadGrammarLessonForUnit(int unitId) async {
+    final all = await loadGrammarMasterLessons();
+    for (final l in all) {
+      if (l.unitId == unitId) return l;
+    }
+    return null;
   }
 
   Future<List<VocabCard>> loadAllVocab() async {

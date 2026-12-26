@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
+import 'confetti_overlay.dart';
 
 class MissionCompleteView extends StatelessWidget {
   const MissionCompleteView({
@@ -29,57 +30,62 @@ class MissionCompleteView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 32, 20, 28),
+    return Stack(
       children: [
-        Center(
-          child: Container(
-            width: 96,
-            height: 96,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: accentColor.withValues(alpha: 0.14),
-            ),
-            alignment: Alignment.center,
-            child: Text(emoji, style: const TextStyle(fontSize: 48)),
-          ),
-        ),
-        const SizedBox(height: 16),
-        Text(
-          titleEn,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.w900,
-            color: VentureTheme.ink,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          showArabic ? subtitleAr : subtitleEn,
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 14, color: VentureTheme.inkMuted),
-        ),
-        const SizedBox(height: 22),
-        Row(
+        ListView(
+          padding: const EdgeInsets.fromLTRB(20, 32, 20, 28),
           children: [
-            _Chip(label: '+$xpReward XP', color: VentureTheme.amber, icon: Icons.bolt_rounded),
-            const SizedBox(width: 10),
-            _Chip(label: '+$coinReward Coins', color: accentColor, icon: Icons.monetization_on_rounded),
-            const SizedBox(width: 10),
-            _Chip(label: badgeName, color: VentureTheme.success, icon: Icons.verified_rounded),
+            Center(
+              child: Container(
+                width: 98,
+                height: 98,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: accentColor.withValues(alpha: 0.14),
+                ),
+                alignment: Alignment.center,
+                child: Text(emoji, style: const TextStyle(fontSize: 48)),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              titleEn,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w900,
+                color: VentureTheme.ink,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              showArabic ? subtitleAr : subtitleEn,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 14, color: VentureTheme.inkMuted),
+            ),
+            const SizedBox(height: 22),
+            Row(
+              children: [
+                _Chip(label: '+$xpReward XP', color: VentureTheme.amber, icon: Icons.bolt_rounded),
+                const SizedBox(width: 10),
+                _Chip(label: '+$coinReward Coins', color: accentColor, icon: Icons.monetization_on_rounded),
+                const SizedBox(width: 10),
+                _Chip(label: badgeName, color: VentureTheme.success, icon: Icons.verified_rounded),
+              ],
+            ),
+            const SizedBox(height: 26),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: onDone,
+                style: ElevatedButton.styleFrom(backgroundColor: accentColor),
+                icon: const Icon(Icons.map_rounded),
+                label: Text(showArabic ? 'العودة إلى خريطة المدينة' : 'Back to Venture City'),
+              ),
+            ),
           ],
         ),
-        const SizedBox(height: 26),
-        SizedBox(
-          width: double.infinity,
-          child: ElevatedButton.icon(
-            onPressed: onDone,
-            style: ElevatedButton.styleFrom(backgroundColor: accentColor),
-            icon: const Icon(Icons.map_rounded),
-            label: Text(showArabic ? 'العودة إلى خريطة المدينة' : 'Back to Venture City'),
-          ),
-        ),
+        const ConfettiOverlay(),
       ],
     );
   }

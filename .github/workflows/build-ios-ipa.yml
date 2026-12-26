@@ -53,11 +53,16 @@ jobs:
       - name: Publish GitHub Release with IPA
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v2.1.0-latest' }}
-          name: Venture City v2.1 iOS (Native Voice + SFX)
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v3.0.0-latest' }}
+          name: Venture City v3.0 iOS (Grammar Lab + Reminders + Voice)
           body: |
-            **Venture City v2.1** — All 10 life-skills English simulations playable + **native iOS voice (`AVSpeechSynthesizer`)**, **slow-speech mode (`0.68x`)**, and **game sound effects**!
+            **Venture City v3.0** — Huge overhaul!
+            - **Interactive Grammar Lab for ALL 10 Units**: Visual Arabic-first pattern blocks, common-mistake traps, Word-Tile Sentence Builders, and Mistake Spotter!
+            - **Real iOS Daily Reminders** (`UNUserNotificationCenter`) with custom time picker & 3-second test button!
+            - **Daily Quests, Streak Counter, Weak-Spot Smart Review & Golden Treasure Chest!**
+            - **20 Stars (Grammar Star + Simulation Star per unit), 15 Badges & Confetti Celebrations!**
+            - **Native iOS Voice (`AVSpeechSynthesizer`) + Slow-Speech (`0.68x`) + Game Sound Effects!**
 
-            Download `VentureCity-unsigned.ipa` below and sideload it onto your iPhone/iPad using **Sideloadly**, **AltStore**, **SideStore**, or **TrollStore**.
+            Download `VentureCity-unsigned.ipa` below and sideload with **Sideloadly**, **AltStore**, **SideStore**, or **TrollStore**.
           files: VentureCity-unsigned.ipa
           make_latest: "true"

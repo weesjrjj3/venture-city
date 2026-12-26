@@ -1,7 +1,7 @@
 name: venture_city
 description: "Venture City - Interactive life-skills English simulation game inspired by Ventures Basic (2nd Edition)."
 publish_to: 'none'
-version: 2.1.0+2
+version: 3.0.0+3
 
 environment:
   sdk: ^3.14.0

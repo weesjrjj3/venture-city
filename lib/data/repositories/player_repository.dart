@@ -7,7 +7,7 @@ class PlayerRepository extends ChangeNotifier {
   PlayerRepository({StorageService? storage})
       : _storage = storage ?? StorageService();
 
-  static const _storageKey = 'venture_city_player_v2';
+  static const _storageKey = 'venture_city_player_v3';
   final StorageService _storage;
 
   PlayerProfile _profile = const PlayerProfile();
@@ -15,6 +15,11 @@ class PlayerRepository extends ChangeNotifier {
 
   bool _loaded = false;
   bool get isLoaded => _loaded;
+
+  String _todayKey() {
+    final now = DateTime.now();
+    return '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+  }
 
   Future<void> load() async {
     final raw = await _storage.read(_storageKey);
@@ -25,8 +30,41 @@ class PlayerRepository extends ChangeNotifier {
         _profile = const PlayerProfile();
       }
     }
+    _syncDailyAndStreak();
     _loaded = true;
     notifyListeners();
+  }
+
+  void _syncDailyAndStreak() {
+    final today = _todayKey();
+    if (_profile.dailyDateKey != today) {
+      var streak = _profile.streakDays;
+      if (_profile.lastActiveDateKey.isNotEmpty) {
+        final prev = DateTime.tryParse(_profile.lastActiveDateKey);
+        final now = DateTime.parse(today);
+        if (prev != null) {
+          final diff = now.difference(prev).inDays;
+          if (diff == 1) {
+            streak = streak + 1;
+          } else if (diff > 1) {
+            streak = 1;
+          }
+        }
+      }
+      _profile = _profile.copyWith(
+        dailyDateKey: today,
+        dailyGrammarDone: 0,
+        dailySentencesBuilt: 0,
+        dailyMissionsDone: 0,
+        dailyChestClaimed: false,
+        streakDays: streak,
+      );
+    }
+  }
+
+  void _touchActivity() {
+    _syncDailyAndStreak();
+    _profile = _profile.copyWith(lastActiveDateKey: _todayKey());
   }
 
   Future<void> _save() async {
@@ -51,6 +89,19 @@ class PlayerRepository extends ChangeNotifier {
     await _save();
   }
 
+  Future<void> updateReminderSettings({
+    required bool enabled,
+    required int hour,
+    required int minute,
+  }) async {
+    _profile = _profile.copyWith(
+      reminderEnabled: enabled,
+      reminderHour: hour,
+      reminderMinute: minute,
+    );
+    await _save();
+  }
+
   Future<void> toggleMasteredWord(String word) async {
     final list = [..._profile.masteredWords];
     if (list.contains(word)) {
@@ -60,6 +111,58 @@ class PlayerRepository extends ChangeNotifier {
     }
     _profile = _profile.copyWith(masteredWords: list);
     await _save();
+  }
+
+  Future<void> markWeakUnit(int unitId) async {
+    if (_profile.weakUnitIds.contains(unitId)) return;
+    _profile = _profile.copyWith(weakUnitIds: [..._profile.weakUnitIds, unitId]);
+    await _save();
+  }
+
+  Future<void> recordSentenceBuilt() async {
+    _touchActivity();
+    _profile = _profile.copyWith(
+      dailySentencesBuilt: _profile.dailySentencesBuilt + 1,
+      xp: _profile.xp + 15,
+      coins: _profile.coins + 5,
+    );
+    await _save();
+  }
+
+  Future<void> completeGrammarLesson(int unitId) async {
+    _touchActivity();
+    final already = _profile.masteredGrammarUnitIds.contains(unitId);
+    final updatedGrammar = already
+        ? _profile.masteredGrammarUnitIds
+        : [..._profile.masteredGrammarUnitIds, unitId];
+    final cleanedWeak = _profile.weakUnitIds.where((id) => id != unitId).toList();
+    var updatedBadges = _addBadge(_profile.badges, 'Grammar Explorer');
+    if (updatedGrammar.length >= 10) {
+      updatedBadges = _addBadge(updatedBadges, 'Grammar Master');
+    }
+
+    _profile = _profile.copyWith(
+      masteredGrammarUnitIds: updatedGrammar,
+      weakUnitIds: cleanedWeak,
+      dailyGrammarDone: _profile.dailyGrammarDone + 1,
+      xp: _profile.xp + (already ? 35 : 90),
+      coins: _profile.coins + (already ? 15 : 40),
+      badges: updatedBadges,
+    );
+    await _save();
+  }
+
+  Future<bool> claimDailyChest() async {
+    if (!_profile.allDailyQuestsDone || _profile.dailyChestClaimed) return false;
+    _touchActivity();
+    _profile = _profile.copyWith(
+      dailyChestClaimed: true,
+      xp: _profile.xp + 100,
+      coins: _profile.coins + 80,
+      badges: _addBadge(_profile.badges, 'Streak Hero'),
+    );
+    await _save();
+    return true;
   }
 
   Future<bool> buyOrSelectTheme(String themeId, int cost) async {
@@ -88,6 +191,7 @@ class PlayerRepository extends ChangeNotifier {
     int xpReward = 150,
     int coinReward = 60,
   }) async {
+    _touchActivity();
     final alreadyDone = _profile.completedUnitIds.contains(1);
     final updatedUnits = alreadyDone
         ? _profile.completedUnitIds
@@ -109,6 +213,7 @@ class PlayerRepository extends ChangeNotifier {
       phone: phone.trim(),
       avatarColorValue: avatarColorValue,
       idNumber: idNumber,
+      dailyMissionsDone: _profile.dailyMissionsDone + 1,
       xp: _profile.xp + (alreadyDone ? 40 : xpReward),
       coins: _profile.coins + (alreadyDone ? 15 : coinReward),
       completedUnitIds: updatedUnits,
@@ -125,19 +230,18 @@ class PlayerRepository extends ChangeNotifier {
     int bonusCoins = 0,
     String? selectedHobbyClass,
   }) async {
+    _touchActivity();
     final alreadyDone = _profile.completedUnitIds.contains(unitId);
     final updatedUnits = alreadyDone
         ? _profile.completedUnitIds
         : [..._profile.completedUnitIds, unitId];
     var updatedBadges = _addBadge(_profile.badges, badgeName);
-    if (updatedUnits.length >= 5) {
-      updatedBadges = _addBadge(updatedBadges, 'Halfway Hero');
-    }
     if (updatedUnits.length >= 10) {
       updatedBadges = _addBadge(updatedBadges, 'City Champion');
     }
 
     _profile = _profile.copyWith(
+      dailyMissionsDone: _profile.dailyMissionsDone + 1,
       xp: _profile.xp + (alreadyDone ? 50 : xpReward),
       coins: _profile.coins + (alreadyDone ? 20 : coinReward) + bonusCoins,
       completedUnitIds: updatedUnits,
@@ -162,18 +266,16 @@ class PlayerRepository extends ChangeNotifier {
   }
 
   Future<void> completeQuickReview({required int correctCount}) async {
+    _touchActivity();
     final xp = 25 + (correctCount * 15);
     final coins = 10 + (correctCount * 8);
-    var badges = _profile.badges;
     final reviews = _profile.quickReviewsDone + 1;
-    if (reviews >= 1) {
-      badges = _addBadge(badges, 'Daily Learner');
-    }
     _profile = _profile.copyWith(
+      dailyMissionsDone: _profile.dailyMissionsDone + 1,
       xp: _profile.xp + xp,
       coins: _profile.coins + coins,
       quickReviewsDone: reviews,
-      badges: badges,
+      badges: _addBadge(_profile.badges, 'Daily Learner'),
     );
     await _save();
   }

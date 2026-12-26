@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../data/repositories/player_repository.dart';
+import '../../../../data/services/notification_service.dart';
 import '../../../../data/services/speech_service.dart';
 import '../../../core/theme.dart';
 import '../../../core/widgets/id_card_widget.dart';
@@ -9,11 +10,13 @@ class ProfileView extends StatelessWidget {
     super.key,
     required this.playerRepo,
     required this.speechService,
+    required this.notificationService,
     required this.onStartUnit1,
   });
 
   final PlayerRepository playerRepo;
   final SpeechService speechService;
+  final NotificationService notificationService;
   final VoidCallback onStartUnit1;
 
   static const _badgeMeta = [
@@ -28,8 +31,66 @@ class ProfileView extends StatelessWidget {
     ('Morning Star', 'Unit 9', Icons.home_rounded, Color(0xFF4F46E5)),
     ('Club Member', 'Unit 10', Icons.music_note_rounded, Color(0xFFDB2777)),
     ('Daily Learner', 'Quick Mix', Icons.flash_on_rounded, Color(0xFFF59E0B)),
+    ('Grammar Explorer', '1st Lab', Icons.lightbulb_rounded, Color(0xFF0284C7)),
+    ('Grammar Master', 'All 10 Labs', Icons.auto_awesome_rounded, Color(0xFF7C3AED)),
+    ('Streak Hero', 'Daily Chest', Icons.local_fire_department_rounded, Color(0xFFEF4444)),
     ('City Champion', 'All 10 Units', Icons.emoji_events_rounded, Color(0xFFB45309)),
   ];
+
+  Future<void> _toggleReminder(BuildContext context, bool enable) async {
+    final p = playerRepo.profile;
+    if (enable) {
+      final ok = await notificationService.scheduleDaily(
+        hour: p.reminderHour,
+        minute: p.reminderMinute,
+        title: 'Venture City — حان وقت الإنجليزية! 🔥',
+        body: '3 دقائق الآن تحافظ على سلسلتك (${p.streakDays} يوم) وتفتح صندوق الكنز!',
+      );
+      await playerRepo.updateReminderSettings(
+        enabled: ok,
+        hour: p.reminderHour,
+        minute: p.reminderMinute,
+      );
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              ok
+                  ? 'تم تفعيل التذكير اليومي الساعة ${p.formattedReminderTime}!'
+                  : 'اسمح بالإشعارات من إعدادات الآيفون لتفعيل التذكير.',
+            ),
+          ),
+        );
+      }
+    } else {
+      await notificationService.cancelDaily();
+      await playerRepo.updateReminderSettings(
+        enabled: false,
+        hour: p.reminderHour,
+        minute: p.reminderMinute,
+      );
+    }
+  }
+
+  Future<void> _pickReminderTime(BuildContext context) async {
+    final p = playerRepo.profile;
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: p.reminderHour, minute: p.reminderMinute),
+    );
+    if (picked == null) return;
+    await playerRepo.updateReminderSettings(
+      enabled: true,
+      hour: picked.hour,
+      minute: picked.minute,
+    );
+    await notificationService.scheduleDaily(
+      hour: picked.hour,
+      minute: picked.minute,
+      title: 'Venture City — حان وقت الإنجليزية! 🔥',
+      body: 'دقيقتان لمراجعة القواعد تحافظ على سلسلتك اليومية!',
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,15 +100,12 @@ class ProfileView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
       children: [
-        const Text(
-          'Citizen Wallet',
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: VentureTheme.ink),
-        ),
+        const Text('Citizen Wallet', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
         const SizedBox(height: 4),
         Text(
           showAr
-              ? 'هويتك الرقمية، إعدادات الصوت، متجر ألوان المدينة، والشارات الـ 12.'
-              : 'Your digital ID, audio settings, theme shop, and all 12 badges.',
+              ? 'هويتك، نظام التذكير اليومي، إعدادات الصوت، و15 شارة إنجاز.'
+              : 'Your digital ID, daily reminders, audio settings, and 15 badges.',
           style: const TextStyle(fontSize: 13, color: VentureTheme.inkMuted),
         ),
         const SizedBox(height: 16),
@@ -72,16 +130,99 @@ class ProfileView extends StatelessWidget {
         const SizedBox(height: 18),
         Row(
           children: [
-            _MetricCard(label: 'XP', value: '${p.xp}', icon: Icons.bolt_rounded, color: VentureTheme.amber),
+            _MetricCard(label: 'Stars', value: '${p.totalStars}/20', icon: Icons.star_rounded, color: VentureTheme.amber),
+            const SizedBox(width: 8),
+            _MetricCard(label: 'Streak', value: '${p.streakDays}d', icon: Icons.local_fire_department_rounded, color: VentureTheme.coral),
             const SizedBox(width: 8),
             _MetricCard(label: 'Coins', value: '${p.coins}', icon: Icons.monetization_on_rounded, color: VentureTheme.primary),
-            const SizedBox(width: 8),
-            _MetricCard(label: 'Units', value: '${p.completedUnitIds.length}/10', icon: Icons.flag_rounded, color: VentureTheme.success),
             const SizedBox(width: 8),
             _MetricCard(label: 'Level', value: '${p.level}', icon: Icons.military_tech_rounded, color: const Color(0xFF7C3AED)),
           ],
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 18),
+        // Daily Reminder Card (Real iOS UNUserNotificationCenter)
+        Material(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          child: Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: VentureTheme.border),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.notifications_active_rounded, color: VentureTheme.amber, size: 22),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        showAr ? 'نظام التذكير اليومي (iOS Reminders)' : 'Daily Study Reminders',
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ],
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    showAr ? 'تذكيري يومياً بالممارسة' : 'Remind me every day',
+                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                  ),
+                  subtitle: Text(
+                    p.reminderEnabled
+                        ? (showAr ? 'مفعّل يومياً الساعة ${p.formattedReminderTime}' : 'Scheduled daily at ${p.formattedReminderTime}')
+                        : (showAr ? 'اشعل إشعاراً يومياً للحفاظ على السلسلة' : 'Get a daily push nudge to protect your streak'),
+                    style: const TextStyle(fontSize: 12, color: VentureTheme.inkMuted),
+                  ),
+                  value: p.reminderEnabled,
+                  onChanged: (v) => _toggleReminder(context, v),
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () => _pickReminderTime(context),
+                        icon: const Icon(Icons.access_time_rounded, size: 18),
+                        label: Text(p.formattedReminderTime),
+                        style: OutlinedButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () async {
+                          final ok = await notificationService.sendTest(
+                            title: 'Venture City — تذكير تجريبي 🔔',
+                            body: 'الإشعارات شغالة ممتاز! لا تنسَ 3 دقائق اليوم.',
+                          );
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  ok
+                                      ? 'سيصل إشعار تجريبي خلال 3 ثوانٍ!'
+                                      : 'يرجى السماح بالإشعارات من إعدادات الجهاز.',
+                                ),
+                              ),
+                            );
+                          }
+                        },
+                        icon: const Icon(Icons.send_rounded, size: 18),
+                        label: Text(showAr ? 'تجربة (3ث)' : 'Test (3s)'),
+                        style: OutlinedButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
         // Audio & Voice Settings Card
         Material(
           color: Colors.white,
@@ -93,76 +234,58 @@ class ProfileView extends StatelessWidget {
               border: Border.all(color: VentureTheme.border),
             ),
             child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const Icon(Icons.volume_up_rounded, color: VentureTheme.primary, size: 22),
-                  const SizedBox(width: 8),
-                  Text(
-                    showAr ? 'الصوت والنطق (Audio)' : 'Audio & Voice',
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(
-                  showAr ? 'المؤثرات الصوتية' : 'Sound Effects',
-                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.volume_up_rounded, color: VentureTheme.primary, size: 22),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        showAr ? 'الصوت والنطق (Audio)' : 'Audio & Voice',
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ],
                 ),
-                subtitle: Text(
-                  showAr ? 'نغمات عند الإجابات الصحيحة والعملات' : 'Chimes for answers, coins & stamps',
-                  style: const TextStyle(fontSize: 12, color: VentureTheme.inkMuted),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(showAr ? 'المؤثرات الصوتية' : 'Sound Effects', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                  value: p.soundEffectsEnabled,
+                  onChanged: (_) => playerRepo.toggleSoundEffects(),
                 ),
-                value: p.soundEffectsEnabled,
-                onChanged: (_) => playerRepo.toggleSoundEffects(),
-              ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(
-                  showAr ? 'النطق البطيء افتراضياً 🐢' : 'Slow English Voice 🐢',
-                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(showAr ? 'النطق البطيء افتراضياً 🐢' : 'Slow English Voice 🐢', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                  value: p.slowSpeech,
+                  onChanged: (_) => playerRepo.toggleSlowSpeech(),
                 ),
-                subtitle: Text(
-                  showAr ? 'مفيد للمبتدئين لالتقاط كل كلمة بوضوح' : 'Speaks at 0.68x speed for beginners',
-                  style: const TextStyle(fontSize: 12, color: VentureTheme.inkMuted),
-                ),
-                value: p.slowSpeech,
-                onChanged: (_) => playerRepo.toggleSlowSpeech(),
-              ),
-              const SizedBox(height: 6),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton.icon(
-                  onPressed: () async {
-                    if (p.soundEffectsEnabled) {
-                      await speechService.playSfx('success');
-                    }
-                    await speechService.speak(
-                      'Welcome to Venture City, ${p.displayName}! Voice audio is working great.',
-                      rate: p.slowSpeech ? 0.68 : 0.92,
-                    );
-                  },
-                  icon: const Icon(Icons.play_arrow_rounded),
-                  label: Text(
-                    showAr ? 'جرّب الصوت والنطق الآن' : 'Test Voice & Chime',
-                  ),
-                  style: OutlinedButton.styleFrom(
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    padding: const EdgeInsets.symmetric(vertical: 11),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () async {
+                      if (p.soundEffectsEnabled) {
+                        await speechService.playSfx('success');
+                      }
+                      await speechService.speak(
+                        'Welcome to Venture City, ${p.displayName}! Voice audio is working great.',
+                        rate: p.slowSpeech ? 0.68 : 0.92,
+                      );
+                    },
+                    icon: const Icon(Icons.play_arrow_rounded),
+                    label: Text(showAr ? 'جرّب الصوت والنطق الآن' : 'Test Voice & Chime'),
+                    style: OutlinedButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                   ),
                 ),
-              ),
-            ],
+              ],
             ),
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 18),
         Text(
           showAr ? 'متجر ألوان المدينة (City Themes)' : 'City Theme Shop',
-          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: VentureTheme.ink),
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 10),
         Row(
@@ -179,22 +302,12 @@ class ProfileView extends StatelessWidget {
                     borderRadius: BorderRadius.circular(18),
                     onTap: () async {
                       final ok = await playerRepo.buyOrSelectTheme(pal.id, pal.cost);
-                      if (ok && p.soundEffectsEnabled) {
-                        await speechService.playSfx('coin');
-                      }
+                      if (ok && p.soundEffectsEnabled) await speechService.playSfx('coin');
                       if (!ok && context.mounted) {
-                        if (p.soundEffectsEnabled) {
-                          await speechService.playSfx('wrong');
-                        }
+                        if (p.soundEffectsEnabled) await speechService.playSfx('wrong');
                         if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              showAr
-                                  ? 'تحتاج ${pal.cost} عملة لفتح هذا المظهر!'
-                                  : 'Earn ${pal.cost} coins to unlock ${pal.nameEn}!',
-                            ),
-                          ),
+                          SnackBar(content: Text(showAr ? 'تحتاج ${pal.cost} عملة لفتح هذا المظهر!' : 'Earn ${pal.cost} coins!')),
                         );
                       }
                     },
@@ -202,39 +315,20 @@ class ProfileView extends StatelessWidget {
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(
-                          color: active ? pal.primary : VentureTheme.border,
-                          width: active ? 2.5 : 1,
-                        ),
+                        border: Border.all(color: active ? pal.primary : VentureTheme.border, width: active ? 2.5 : 1),
                       ),
                       child: Column(
                         children: [
                           Container(
-                            height: 28,
+                            height: 26,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(10),
                               gradient: LinearGradient(colors: [pal.primary, pal.secondary]),
                             ),
                           ),
                           const SizedBox(height: 6),
-                          Text(
-                            showAr ? pal.nameAr : pal.nameEn,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
-                          ),
-                          Text(
-                            active
-                                ? 'ACTIVE'
-                                : unlocked
-                                    ? 'USE'
-                                    : '${pal.cost} coins',
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w900,
-                              color: active ? pal.primary : VentureTheme.inkMuted,
-                            ),
-                          ),
+                          Text(showAr ? pal.nameAr : pal.nameEn, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800)),
+                          Text(active ? 'ACTIVE' : unlocked ? 'USE' : '${pal.cost}c', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: active ? pal.primary : VentureTheme.inkMuted)),
                         ],
                       ),
                     ),
@@ -244,10 +338,10 @@ class ProfileView extends StatelessWidget {
             );
           }).toList(),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 18),
         Text(
           showAr ? 'الشارات (${p.badges.length}/${_badgeMeta.length})' : 'Badges (${p.badges.length}/${_badgeMeta.length})',
-          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: VentureTheme.ink),
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 10),
         GridView.count(
@@ -268,27 +362,14 @@ class ProfileView extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Icon(
-                    unlocked ? b.$3 : Icons.lock_outline_rounded,
-                    color: unlocked ? b.$4 : const Color(0xFF94A3B8),
-                    size: 22,
-                  ),
+                  Icon(unlocked ? b.$3 : Icons.lock_outline_rounded, color: unlocked ? b.$4 : const Color(0xFF94A3B8), size: 22),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          b.$1,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            color: unlocked ? VentureTheme.ink : const Color(0xFF64748B),
-                          ),
-                        ),
+                        Text(b.$1, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: unlocked ? VentureTheme.ink : const Color(0xFF64748B))),
                         Text(b.$2, style: const TextStyle(fontSize: 10, color: VentureTheme.inkMuted)),
                       ],
                     ),
@@ -298,7 +379,7 @@ class ProfileView extends StatelessWidget {
             );
           }).toList(),
         ),
-        const SizedBox(height: 22),
+        const SizedBox(height: 20),
         OutlinedButton.icon(
           onPressed: () async => playerRepo.resetAll(),
           icon: const Icon(Icons.restart_alt_rounded),
@@ -316,13 +397,7 @@ class ProfileView extends StatelessWidget {
 }
 
 class _MetricCard extends StatelessWidget {
-  const _MetricCard({
-    required this.label,
-    required this.value,
-    required this.icon,
-    required this.color,
-  });
-
+  const _MetricCard({required this.label, required this.value, required this.icon, required this.color});
   final String label;
   final String value;
   final IconData icon;
@@ -342,14 +417,8 @@ class _MetricCard extends StatelessWidget {
           children: [
             Icon(icon, color: color, size: 20),
             const SizedBox(height: 2),
-            Text(
-              value,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: VentureTheme.ink),
-            ),
-            Text(
-              label,
-              style: const TextStyle(fontSize: 10, color: VentureTheme.inkMuted, fontWeight: FontWeight.w600),
-            ),
+            Text(value, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
+            Text(label, style: const TextStyle(fontSize: 10, color: VentureTheme.inkMuted, fontWeight: FontWeight.w600)),
           ],
         ),
       ),

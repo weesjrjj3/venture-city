@@ -1,0 +1,295 @@
+{
+  "lessons": [
+    {
+      "unitId": 1,
+      "titleEn": "Verb Be — Who You Are",
+      "titleAr": "فعل الكينونة (Verb Be) — أساس تكوين الجملة",
+      "whyAr": "في العربية نقول «أنا من مصر» بدون فعل، أما في الإنجليزية فلا توجد جملة صحيحة بدون فعل! لذلك نستخدم am / is / are لربط الاسم بالصفة أو البلد أو الوظيفة.",
+      "pattern": [
+        {"role": "Subject (الفاعل)", "example": "I / He / They", "colorHex": "0xFF2563EB"},
+        {"role": "Be (فعل الكينونة)", "example": "am / is / are", "colorHex": "0xFF0F766E"},
+        {"role": "Info (معلومة)", "example": "from Egypt", "colorHex": "0xFFD97706"}
+      ],
+      "rows": [
+        {"left": "I", "mid": "am (I'm)", "right": "I am a student."},
+        {"left": "He / She / It", "mid": "is (He's)", "right": "She is from Jordan."},
+        {"left": "You / We / They", "mid": "are (They're)", "right": "We are ready."}
+      ],
+      "trapWrong": "He from Egypt. / I is Ali.",
+      "trapRight": "He is from Egypt. / I am Ali.",
+      "trapWhyAr": "لا تحذف الفعل (is/am/are) أبداً كما في العربية! وتذكّر: الضمير I يأخذ دائماً am فقط.",
+      "builders": [
+        {"promptAr": "كوّن جملة: هي من الأردن.", "target": ["She", "is", "from", "Jordan"], "distractors": ["am", "are"]},
+        {"promptAr": "كوّن جملة: ما اسمك الأول؟", "target": ["What", "is", "your", "first", "name"], "distractors": ["are", "am"]}
+      ],
+      "spotter": {
+        "promptAr": "اختر الجملة الخالية من الأخطاء:",
+        "options": ["My friends is happy.", "My friends are happy.", "My friends am happy."],
+        "correctIndex": 1,
+        "explainAr": "كلمة friends جمع (أصدقاء)، لذلك نستخدم معها are وليس is أو am."
+      }
+    },
+    {
+      "unitId": 2,
+      "titleEn": "This / That / These / Those",
+      "titleAr": "أسماء الإشارة للقريب والبعيد (مفرد وجمع)",
+      "whyAr": "يعتمد الاختيار على سؤالين فقط: هل الشيء قريب أم بعيد؟ وهل هو واحد (مفرد) أم أكثر (جمع)؟",
+      "pattern": [
+        {"role": "Pointer (الإشارة)", "example": "This / Those", "colorHex": "0xFF2563EB"},
+        {"role": "Be (الفعل)", "example": "is / are", "colorHex": "0xFF0F766E"},
+        {"role": "Object (الشيء)", "example": "a book / pens", "colorHex": "0xFFD97706"}
+      ],
+      "rows": [
+        {"left": "Near + 1 (قريب مفرد)", "mid": "This is", "right": "This is my notebook."},
+        {"left": "Far + 1 (بعيد مفرد)", "mid": "That is", "right": "That is the board."},
+        {"left": "Near + 2+ (قريب جمع)", "mid": "These are", "right": "These are pencils."},
+        {"left": "Far + 2+ (بعيد جمع)", "mid": "Those are", "right": "Those are chairs."}
+      ],
+      "trapWrong": "This are my books. / These is a pen.",
+      "trapRight": "These are my books. / This is a pen.",
+      "trapWhyAr": "This و That للمفرد دائماً مع is؛ أما These و Those فللجمع دائماً مع are.",
+      "builders": [
+        {"promptAr": "كوّن جملة: هذه أقلامي (قريبة وجمع).", "target": ["These", "are", "my", "pencils"], "distractors": ["This", "is"]},
+        {"promptAr": "كوّن سؤال: هل هذا دفترك؟", "target": ["Is", "this", "your", "notebook"], "distractors": ["Are", "those"]}
+      ],
+      "spotter": {
+        "promptAr": "أنت تشير لقلمين بعيدين، ماذا تقول؟",
+        "options": ["That is blue pens.", "Those are blue pens.", "This are blue pens."],
+        "correctIndex": 1,
+        "explainAr": "لأن الأقلام جمع وبعيدة نستخدم Those + are."
+      }
+    },
+    {
+      "unitId": 3,
+      "titleEn": "Possessive Adjectives",
+      "titleAr": "صفات الملكية (my, his, her, our, their)",
+      "whyAr": "في العربية نلصق الضمير بآخر الكلمة (اسمه، اسمها، بيتهم). في الإنجليزية نضعه **قبل** الكلمة!",
+      "pattern": [
+        {"role": "Owner (المالك)", "example": "My / His / Her", "colorHex": "0xFF9333EA"},
+        {"role": "Noun (الشيء/الشخص)", "example": "sister / house", "colorHex": "0xFF0F766E"},
+        {"role": "Info (الباقي)", "example": "is kind", "colorHex": "0xFFD97706"}
+      ],
+      "rows": [
+        {"left": "I → أنا", "mid": "my", "right": "my family (عائلتي)"},
+        {"left": "He → هو", "mid": "his", "right": "his brother (أخوه)"},
+        {"left": "She → هي", "mid": "her", "right": "her bag (حقيبتها)"},
+        {"left": "We → نحن", "mid": "our", "right": "our picnic (نزهتنا)"},
+        {"left": "They → هم", "mid": "their", "right": "their home (منزلهم)"}
+      ],
+      "trapWrong": "Sara is here. His name is nice.",
+      "trapRight": "Sara is here. Her name is nice.",
+      "trapWhyAr": "نختار his أو her بناءً على **المالك** وليس الشيء المملوك! سارة مؤنث → دائماً her.",
+      "builders": [
+        {"promptAr": "كوّن جملة: اسمها سارة.", "target": ["Her", "name", "is", "Sara"], "distractors": ["His", "are"]},
+        {"promptAr": "كوّن جملة: منزلهم قريب من الحديقة.", "target": ["Their", "house", "is", "near", "the", "park"], "distractors": ["Our", "is"]}
+      ],
+      "spotter": {
+        "promptAr": "أخوك كريم يحب كرة القدم. أي جملة صحيحة؟",
+        "options": ["Her favorite sport is soccer.", "His favorite sport is soccer.", "He name is soccer."],
+        "correctIndex": 1,
+        "explainAr": "كريم مذكر ← نستخدم صفة الملكية His قبل favorite sport."
+      }
+    },
+    {
+      "unitId": 4,
+      "titleEn": "Have / Has for Health",
+      "titleAr": "استخدام Have و Has لوصف الأعراض الصحية",
+      "whyAr": "عند الطبيب نقول «عندي صداع» أو «لديه حمى». في الإنجليزية نستخدم have / has ثم a/an قبل العَرض المفرد!",
+      "pattern": [
+        {"role": "Person (الشخص)", "example": "I / She", "colorHex": "0xFFDC2626"},
+        {"role": "Have / Has", "example": "have / has", "colorHex": "0xFF0F766E"},
+        {"role": "Symptom (العَرض)", "example": "a headache", "colorHex": "0xFFD97706"}
+      ],
+      "rows": [
+        {"left": "I / You / We / They", "mid": "have", "right": "I have a headache."},
+        {"left": "He / She / It", "mid": "has", "right": "She has a fever."}
+      ],
+      "trapWrong": "He have a cough. / I have fever.",
+      "trapRight": "He has a cough. / I have a fever.",
+      "trapWhyAr": "احذر الخطأين: المفرد الغائب (He/She/Adam) يأخذ has! ولا تنسَ حرف a قبل headache / fever / cough.",
+      "builders": [
+        {"promptAr": "كوّن جملة: لدي صداع.", "target": ["I", "have", "a", "headache"], "distractors": ["has", "is"]},
+        {"promptAr": "كوّن جملة: هو لديه حمى.", "target": ["He", "has", "a", "fever"], "distractors": ["have", "are"]}
+      ],
+      "spotter": {
+        "promptAr": "اختر الصياغة الصحيحة طبياً ولغوياً:",
+        "options": ["Mona have a toothache.", "Mona has a toothache.", "Mona is have toothache."],
+        "correctIndex": 1,
+        "explainAr": "منى مفرد غائب (She) ← تأخذ has وبعدها a قبل toothache."
+      }
+    },
+    {
+      "unitId": 5,
+      "titleEn": "Prepositions of Place",
+      "titleAr": "حروف جر المكان ووصف الاتجاهات",
+      "whyAr": "لوصف أي مكان في الشارع بسرعة، احفظ 3 تعبيرات ذهبية: بجانب (next to)، مقابل (across from)، وبين (between).",
+      "pattern": [
+        {"role": "Place (المكان)", "example": "The bank", "colorHex": "0xFF0284C7"},
+        {"role": "Be + Prep", "example": "is next to", "colorHex": "0xFF0F766E"},
+        {"role": "Landmark (معلم)", "example": "the park", "colorHex": "0xFFD97706"}
+      ],
+      "rows": [
+        {"left": "next to", "mid": "بجانب مباشرة", "right": "The bank is next to the cafe."},
+        {"left": "across from", "mid": "في الجهة المقابلة", "right": "The park is across from the school."},
+        {"left": "between A and B", "mid": "بين مكانين", "right": "Between the bank and the cafe."}
+      ],
+      "trapWrong": "The bank is next the pharmacy.",
+      "trapRight": "The bank is next to the pharmacy.",
+      "trapWhyAr": "لا تنسَ كلمة to بعد next، ولا تنسَ from بعد across!",
+      "builders": [
+        {"promptAr": "كوّن جملة: البنك بجانب الصيدلية.", "target": ["The", "bank", "is", "next", "to", "the", "pharmacy"], "distractors": ["from", "are"]},
+        {"promptAr": "كوّن جملة: أين يقع مكتب البريد؟", "target": ["Where", "is", "the", "post", "office"], "distractors": ["are", "to"]}
+      ],
+      "spotter": {
+        "promptAr": "أي جملة تصف مكاناً بين مبنيين بشكل صحيح؟",
+        "options": ["Between the bank to the cafe.", "Between the bank and the cafe.", "Across the bank and cafe."],
+        "correctIndex": 1,
+        "explainAr": "كلمة between دائماً يأتي معها and لربط المكانين!"
+      }
+    },
+    {
+      "unitId": 6,
+      "titleEn": "At vs. On for Time",
+      "titleAr": "الفرق الذهبي بين AT و ON للوقت والأيام",
+      "whyAr": "هذه من أكثر القواعد استخداماً في المواعيد والعمل: تذكّر القاعدة القصيرة **ON Day — AT Time**.",
+      "pattern": [
+        {"role": "Event (الحدث)", "example": "The bus leaves", "colorHex": "0xFFD97706"},
+        {"role": "ON + Day", "example": "on Monday", "colorHex": "0xFF2563EB"},
+        {"role": "AT + Clock", "example": "at 8:30", "colorHex": "0xFF0F766E"}
+      ],
+      "rows": [
+        {"left": "Days (الأيام)", "mid": "on", "right": "on Monday / on Friday"},
+        {"left": "Exact Time (الساعة)", "mid": "at", "right": "at 8:30 / at 3:00 PM"},
+        {"left": "Months / Years (شهور)", "mid": "in", "right": "in January / in 2026"}
+      ],
+      "trapWrong": "The bus leaves in 8:30 on Tuesday... Wait: at Monday!",
+      "trapRight": "The bus leaves on Monday at 8:30.",
+      "trapWhyAr": "الأيام لا تأخذ at أبداً (دائماً on)، والساعات المحددة تأخذ at دائماً!",
+      "builders": [
+        {"promptAr": "كوّن جملة: تغادر الحافلة الساعة 8:30.", "target": ["The", "bus", "leaves", "at", "8:30"], "distractors": ["on", "in"]},
+        {"promptAr": "كوّن جملة: أراك يوم الاثنين.", "target": ["See", "you", "on", "Monday"], "distractors": ["at", "in"]}
+      ],
+      "spotter": {
+        "promptAr": "أيهما صحيح لحجز موعد؟",
+        "options": ["My appointment is at Friday on 3:15.", "My appointment is on Friday at 3:15.", "My appointment is in Friday at 3:15."],
+        "correctIndex": 1,
+        "explainAr": "القاعدة الثابتة: on قبل اليوم (Friday) و at قبل الساعة (3:15)."
+      }
+    },
+    {
+      "unitId": 7,
+      "titleEn": "How much is vs. How much are",
+      "titleAr": "السؤال عن الأسعار للمفرد والجمع",
+      "whyAr": "في المتجر لا تقول نفس السؤال لكل شيء! المفرد له is، والجمع (ينتهي بـ s عادة) له are.",
+      "pattern": [
+        {"role": "Question", "example": "How much", "colorHex": "0xFF16A34A"},
+        {"role": "is / are", "example": "is / are", "colorHex": "0xFF0F766E"},
+        {"role": "Item (المنتج)", "example": "this milk / the apples", "colorHex": "0xFFD97706"}
+      ],
+      "rows": [
+        {"left": "Singular (مفرد)", "mid": "How much is...?", "right": "It is $4."},
+        {"left": "Plural (جمع)", "mid": "How much are...?", "right": "They are $5."}
+      ],
+      "trapWrong": "How much is the apples? / It are $5.",
+      "trapRight": "How much are the apples? / They are $5.",
+      "trapWhyAr": "apples جمع ← نسأل بـ are ونجيب بـ They are!",
+      "builders": [
+        {"promptAr": "كوّن سؤال: كم سعر هذا الحليب؟", "target": ["How", "much", "is", "this", "milk"], "distractors": ["are", "they"]},
+        {"promptAr": "كوّن سؤال: كم سعر التفاح (جمع)؟", "target": ["How", "much", "are", "the", "apples"], "distractors": ["is", "it"]}
+      ],
+      "spotter": {
+        "promptAr": "تريد السؤال عن سعر البيض (eggs). ماذا تقول؟",
+        "options": ["How much is the eggs?", "How much are the eggs?", "How many is eggs?"],
+        "correctIndex": 1,
+        "explainAr": "كلمة eggs جمع ← لذلك نستخدم How much are ونُجيب They are."
+      }
+    },
+    {
+      "unitId": 8,
+      "titleEn": "Simple Present: Does / Doesn't",
+      "titleAr": "الحديث والسؤال عن الوظائف (He / She)",
+      "whyAr": "عندما تتحدث عن وظيفة شخص واحد (he/she)، أضف **-s** للفعل في الجملة العادية، واستخدم **does** في السؤال و**doesn't** في النفي!",
+      "pattern": [
+        {"role": "Helper", "example": "Does", "colorHex": "0xFFEA580C"},
+        {"role": "Subject", "example": "he / she", "colorHex": "0xFF2563EB"},
+        {"role": "Base Verb (بدون s)", "example": "fix cars?", "colorHex": "0xFF0F766E"}
+      ],
+      "rows": [
+        {"left": "Statement (+)", "mid": "verb + s/es", "right": "He fixes cars. / She sells clothes."},
+        {"left": "Question (?)", "mid": "Does + he/she + base", "right": "Does he fix cars?"},
+        {"left": "Short Answer", "mid": "does / doesn't", "right": "Yes, he does. / No, he doesn't."}
+      ],
+      "trapWrong": "Does she sells clothes? / He fix cars.",
+      "trapRight": "Does she sell clothes? / He fixes cars.",
+      "trapWhyAr": "قاعدة سحرية: إذا ظهرت does في السؤال، فإنها «تسرق» حرف الـ s من الفعل فيرجع أصلياً (sell لا sells)!",
+      "builders": [
+        {"promptAr": "كوّن جملة: هو يصلح السيارات.", "target": ["He", "fixes", "cars"], "distractors": ["fix", "does"]},
+        {"promptAr": "كوّن سؤال: هل تبيع ملابس؟", "target": ["Does", "she", "sell", "clothes"], "distractors": ["sells", "do"]}
+      ],
+      "spotter": {
+        "promptAr": "أيهما سؤال صحيح عن الكاشير؟",
+        "options": ["Does Lina counts money?", "Does Lina count money?", "Do Lina count money?"],
+        "correctIndex": 1,
+        "explainAr": "لينا مفرد ← نسأل بـ Does ثم نكتب الفعل بدون s (count وليس counts)."
+      }
+    },
+    {
+      "unitId": 9,
+      "titleEn": "Present Continuous (Now!)",
+      "titleAr": "المضارع المستمر — أشياء تحدث الآن أمام عينيك",
+      "whyAr": "عندما تصف ما يفعله الشخص في هذه اللحظة (now / right now)، اجمع بين **am/is/are** والفعل مع **-ing**.",
+      "pattern": [
+        {"role": "Subject", "example": "Omar / They", "colorHex": "0xFF4F46E5"},
+        {"role": "Be (am/is/are)", "example": "is / are", "colorHex": "0xFF0F766E"},
+        {"role": "Verb + ing", "example": "cooking", "colorHex": "0xFFD97706"}
+      ],
+      "rows": [
+        {"left": "I", "mid": "am + verb-ing", "right": "I am brushing my teeth."},
+        {"left": "He / She / It", "mid": "is + verb-ing", "right": "He is making breakfast."},
+        {"left": "You / We / They", "mid": "are + verb-ing", "right": "They are cleaning."}
+      ],
+      "trapWrong": "He cooking breakfast. / They is cleaning.",
+      "trapRight": "He is cooking breakfast. / They are cleaning.",
+      "trapWhyAr": "لا تترك الفعل مع ing وحده أبداً! لا بد من وجود am / is / are قبله.",
+      "builders": [
+        {"promptAr": "كوّن جملة: هو يحضّر الفطور.", "target": ["He", "is", "making", "breakfast"], "distractors": ["are", "make"]},
+        {"promptAr": "كوّن جملة: هم ينظفون الغرفة.", "target": ["They", "are", "cleaning", "the", "room"], "distractors": ["is", "clean"]}
+      ],
+      "spotter": {
+        "promptAr": "اختر الجملة التي تصف ما يحدث الآن:",
+        "options": ["Sara is wash dishes.", "Sara is washing dishes.", "Sara washing dishes."],
+        "correctIndex": 1,
+        "explainAr": "التركيب الكامل للمضارع المستمر هو: is + الفعل + ing."
+      }
+    },
+    {
+      "unitId": 10,
+      "titleEn": "Like / Likes + to + Verb",
+      "titleAr": "التعبير عن الهوايات وما تحب أن تفعله",
+      "whyAr": "للحديث عن هواياتك بسهولة اربط like/likes مع to ثم الفعل الأساسي بدون أي إضافة!",
+      "pattern": [
+        {"role": "Subject", "example": "I / She", "colorHex": "0xFFDB2777"},
+        {"role": "like / likes", "example": "like / likes", "colorHex": "0xFF0F766E"},
+        {"role": "to + Hobby", "example": "to play guitar", "colorHex": "0xFFD97706"}
+      ],
+      "rows": [
+        {"left": "I / You / We / They", "mid": "like to + verb", "right": "I like to read."},
+        {"left": "He / She", "mid": "likes to + verb", "right": "She likes to cook."},
+        {"left": "Question", "mid": "What do you like to do?", "right": "What does he like to do?"}
+      ],
+      "trapWrong": "She like to cook. / I like cook.",
+      "trapRight": "She likes to cook. / I like to cook.",
+      "trapWhyAr": "لا تنسَ s مع he/she (likes)، ولا تنسَ كلمة to قبل الفعل الثاني!",
+      "builders": [
+        {"promptAr": "كوّن جملة: أحب العزف على الجيتار.", "target": ["I", "like", "to", "play", "guitar"], "distractors": ["likes", "is"]},
+        {"promptAr": "كوّن سؤال: ماذا تحب أن تفعل؟", "target": ["What", "do", "you", "like", "to", "do"], "distractors": ["does", "likes"]}
+      ],
+      "spotter": {
+        "promptAr": "أي جملة تعبّر عن هواية لينا بشكل صحيح؟",
+        "options": ["Lina like to swim.", "Lina likes to swim.", "Lina likes swimming to."],
+        "correctIndex": 1,
+        "explainAr": "لينا مفرد ← نقول likes ثم to ثم الفعل الأساسي swim."
+      }
+    }
+  ]
+}
