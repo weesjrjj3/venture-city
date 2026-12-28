@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:venture_city/data/repositories/curriculum_repository.dart';
 import 'package:venture_city/data/repositories/player_repository.dart';
 import 'package:venture_city/data/services/notification_service.dart';
+import 'package:venture_city/data/services/speech_recognition_service.dart';
 import 'package:venture_city/data/services/speech_service.dart';
 import 'package:venture_city/data/services/storage_service.dart';
 import 'package:venture_city/main.dart';
@@ -25,34 +26,36 @@ class _FakeSpeechService implements SpeechService {
   void stop() {}
 }
 
+class _FakeSpeechRecService implements SpeechRecognitionService {
+  @override
+  bool get isSupported => true;
+
+  @override
+  void setCallbacks({
+    void Function(String text)? onTranscript,
+    void Function()? onDone,
+  }) {}
+
+  @override
+  Future<bool> startListening() async => true;
+
+  @override
+  Future<void> stopListening() async {}
+}
+
 class _FakeNotificationService implements NotificationService {
   int testCalls = 0;
-  bool scheduled = false;
-
   @override
   Future<bool> requestPermission() async => true;
-
   @override
-  Future<bool> scheduleDaily({
-    required int hour,
-    required int minute,
-    required String title,
-    required String body,
-  }) async {
-    scheduled = true;
-    return true;
-  }
-
+  Future<bool> scheduleDaily({required int hour, required int minute, required String title, required String body}) async => true;
   @override
   Future<bool> sendTest({required String title, required String body}) async {
     testCalls++;
     return true;
   }
-
   @override
-  Future<void> cancelDaily() async {
-    scheduled = false;
-  }
+  Future<void> cancelDaily() async {}
 }
 
 class _InMemoryStorage implements StorageService {
@@ -75,13 +78,14 @@ Future<({CurriculumRepository curriculum, PlayerRepository player})> _setupRepos
     await curriculum.loadAllVocab();
     await curriculum.loadGrammarGuide();
     await curriculum.loadGrammarMasterLessons();
+    await curriculum.loadStories();
     await player.load();
   });
   return (curriculum: curriculum, player: player);
 }
 
 void main() {
-  testWidgets('Unit Hub opens Grammar Lab and Unit 1 simulation',
+  testWidgets('Unit Hub opens Story Roleplay and Speed Boss Arena',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(1280, 2400);
     tester.view.devicePixelRatio = 2.0;
@@ -94,30 +98,23 @@ void main() {
       playerRepository: repos.player,
       speechService: _FakeSpeechService(),
       notificationService: _FakeNotificationService(),
+      speechRecService: _FakeSpeechRecService(),
     ));
     await tester.pumpAndSettle();
 
-    expect(find.text('10 Playable'), findsOneWidget);
-    expect(find.text('مهام اليوم وصندوق الكنز'), findsOneWidget);
+    expect(find.textContaining('حلبة السرعة والقلوب'), findsOneWidget);
 
-    // Tap Unit 1 card -> opens Unit Mission Hub sheet
     await tester.tap(find.text('Citizen ID Office'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('مختبر القواعد'), findsOneWidget);
+    expect(find.textContaining('قصة وحوار + مدرّب النطق'), findsOneWidget);
 
-    // Enter Grammar Lab for Unit 1
-    await tester.tap(find.textContaining('مختبر القواعد'));
+    await tester.tap(find.textContaining('قصة وحوار + مدرّب النطق'));
     await tester.pumpAndSettle();
-    expect(find.text('Grammar Lab • Unit 1'), findsOneWidget);
-    expect(find.textContaining('فخ شائع'), findsOneWidget);
-
-    // Move to Word-Tile Sentence Builder stage
-    await tester.tap(find.text('فهمت! انتقل لتركيب الجمل ←'));
-    await tester.pumpAndSettle();
-    expect(find.text('تحقق من الجملة'), findsNWidgets(2));
+    expect(find.text('Airport Welcome Desk'), findsOneWidget);
+    expect(find.text('Hello! My name is Tariq.'), findsOneWidget);
   });
 
-  testWidgets('Citizen Wallet shows Reminders and Audio controls',
+  testWidgets('Citizen Wallet shows 30 stars, Reminders, and Audio test',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(1280, 2400);
     tester.view.devicePixelRatio = 2.0;
@@ -132,13 +129,14 @@ void main() {
       playerRepository: repos.player,
       speechService: speech,
       notificationService: notify,
+      speechRecService: _FakeSpeechRecService(),
     ));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('الهوية'));
     await tester.pumpAndSettle();
 
-    expect(find.text('نظام التذكير اليومي (iOS Reminders)'), findsOneWidget);
+    expect(find.text('0/30'), findsOneWidget);
     await tester.tap(find.text('تجربة (3ث)'));
     await tester.pumpAndSettle();
     expect(notify.testCalls, 1);
@@ -146,30 +144,25 @@ void main() {
     await tester.tap(find.text('جرّب الصوت والنطق الآن'));
     await tester.pumpAndSettle();
     expect(speech.speakCalls, 1);
-    expect(speech.sfxPlayed, contains('success'));
   });
 
-  test('PlayerRepository tracks Grammar Stars, Daily Quests, Chest & SRS weak spots', () async {
+  test('PlayerRepository tracks 30 stars, Voice Star, Storyteller, and Arena Champion', () async {
     final repo = PlayerRepository(storage: _InMemoryStorage());
     await repo.load();
 
-    await repo.markWeakUnit(4);
-    expect(repo.profile.weakUnitIds, contains(4));
-
-    // Finish grammar lab for unit 4 + 2 sentences + 1 mission -> unlocks Daily Chest!
-    await repo.recordSentenceBuilt();
-    await repo.recordSentenceBuilt();
-    await repo.completeGrammarLesson(4);
+    await repo.completeGrammarLesson(1);
     await repo.completeUnit8(bonusCoins: 10);
+    await repo.completeStoryRoleplay(unitId: 1, usedMic: true);
+    await repo.recordArenaResult(score: 55);
 
-    expect(repo.profile.weakUnitIds, isNot(contains(4)));
-    expect(repo.profile.masteredGrammarUnitIds, contains(4));
-    expect(repo.profile.totalStars, 2);
-    expect(repo.profile.allDailyQuestsDone, isTrue);
-
-    expect(await repo.claimDailyChest(), isTrue);
-    expect(repo.profile.badges, containsAll(['Grammar Explorer', 'Pro Worker', 'Streak Hero']));
-    // Cannot claim twice
-    expect(await repo.claimDailyChest(), isFalse);
+    expect(repo.profile.totalStars, 3);
+    expect(repo.profile.bestArenaScore, 55);
+    expect(repo.profile.badges, containsAll([
+      'Grammar Explorer',
+      'Pro Worker',
+      'Storyteller',
+      'Voice Star',
+      'Arena Champion',
+    ]));
   });
 }

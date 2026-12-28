@@ -34,6 +34,9 @@ class ProfileView extends StatelessWidget {
     ('Grammar Explorer', '1st Lab', Icons.lightbulb_rounded, Color(0xFF0284C7)),
     ('Grammar Master', 'All 10 Labs', Icons.auto_awesome_rounded, Color(0xFF7C3AED)),
     ('Streak Hero', 'Daily Chest', Icons.local_fire_department_rounded, Color(0xFFEF4444)),
+    ('Storyteller', '1st Story', Icons.menu_book_rounded, Color(0xFF6366F1)),
+    ('Voice Star', 'Mic Coach', Icons.mic_rounded, Color(0xFFEC4899)),
+    ('Arena Champion', '40+ Arena Pts', Icons.shield_rounded, Color(0xFFE11D48)),
     ('City Champion', 'All 10 Units', Icons.emoji_events_rounded, Color(0xFFB45309)),
   ];
 
@@ -104,8 +107,8 @@ class ProfileView extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           showAr
-              ? 'هويتك، نظام التذكير اليومي، إعدادات الصوت، و15 شارة إنجاز.'
-              : 'Your digital ID, daily reminders, audio settings, and 15 badges.',
+              ? 'هويتك، نظام التذكير اليومي، إعدادات الصوت، و18 شارة إنجاز.'
+              : 'Your digital ID, daily reminders, audio settings, and 18 badges.',
           style: const TextStyle(fontSize: 13, color: VentureTheme.inkMuted),
         ),
         const SizedBox(height: 16),
@@ -130,7 +133,7 @@ class ProfileView extends StatelessWidget {
         const SizedBox(height: 18),
         Row(
           children: [
-            _MetricCard(label: 'Stars', value: '${p.totalStars}/20', icon: Icons.star_rounded, color: VentureTheme.amber),
+            _MetricCard(label: 'Stars', value: '${p.totalStars}/30', icon: Icons.star_rounded, color: VentureTheme.amber),
             const SizedBox(width: 8),
             _MetricCard(label: 'Streak', value: '${p.streakDays}d', icon: Icons.local_fire_department_rounded, color: VentureTheme.coral),
             const SizedBox(width: 8),

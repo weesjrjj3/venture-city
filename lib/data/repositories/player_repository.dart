@@ -280,6 +280,46 @@ class PlayerRepository extends ChangeNotifier {
     await _save();
   }
 
+  Future<void> completeStoryRoleplay({
+    required int unitId,
+    required bool usedMic,
+  }) async {
+    _touchActivity();
+    final already = _profile.masteredStoryUnitIds.contains(unitId);
+    final updatedStories = already
+        ? _profile.masteredStoryUnitIds
+        : [..._profile.masteredStoryUnitIds, unitId];
+    var badges = _addBadge(_profile.badges, 'Storyteller');
+    if (usedMic) {
+      badges = _addBadge(badges, 'Voice Star');
+    }
+    _profile = _profile.copyWith(
+      masteredStoryUnitIds: updatedStories,
+      dailyMissionsDone: _profile.dailyMissionsDone + 1,
+      xp: _profile.xp + (already ? 40 : 110) + (usedMic ? 30 : 0),
+      coins: _profile.coins + (already ? 15 : 50) + (usedMic ? 20 : 0),
+      badges: badges,
+    );
+    await _save();
+  }
+
+  Future<void> recordArenaResult({required int score}) async {
+    _touchActivity();
+    final best = score > _profile.bestArenaScore ? score : _profile.bestArenaScore;
+    var badges = _profile.badges;
+    if (score >= 40) {
+      badges = _addBadge(badges, 'Arena Champion');
+    }
+    _profile = _profile.copyWith(
+      bestArenaScore: best,
+      xp: _profile.xp + score,
+      coins: _profile.coins + (score ~/ 2),
+      dailyMissionsDone: _profile.dailyMissionsDone + 1,
+      badges: badges,
+    );
+    await _save();
+  }
+
   List<String> _addBadge(List<String> current, String badge) {
     if (current.contains(badge)) return current;
     return [...current, badge];

@@ -28,6 +28,10 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Venture City uses the microphone so you can practice speaking English sentences aloud and receive instant pronunciation feedback.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Venture City uses speech recognition to check your spoken English practice inside lessons and roleplay conversations.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

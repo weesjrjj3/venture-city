@@ -1,6 +1,7 @@
 import AVFoundation
 import AudioToolbox
 import Flutter
+import Speech
 import UIKit
 import UserNotifications
 
@@ -8,6 +9,7 @@ import UserNotifications
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private let audioEngine = NativeAudioEngine()
   private let reminderEngine = NativeReminderEngine()
+  private var speechRecEngine: NativeSpeechRecognizerEngine?
 
   override func application(
     _ application: UIApplication,
@@ -91,25 +93,52 @@ import UserNotifications
         result(FlutterMethodNotImplemented)
       }
     }
+
+    // 3. Native Microphone Speech Recognition channel (Speaking Coach!)
+    let recChannel = FlutterMethodChannel(
+      name: "com.venturecity/speech_rec",
+      binaryMessenger: messenger
+    )
+    let recEngine = NativeSpeechRecognizerEngine(channel: recChannel)
+    self.speechRecEngine = recEngine
+    recChannel.setMethodCallHandler { [weak self, weak recEngine] call, result in
+      guard let recEngine = recEngine else {
+        result(false)
+        return
+      }
+      switch call.method {
+      case "requestPermission":
+        recEngine.requestPermissions { granted in
+          result(granted)
+        }
+      case "startListening":
+        self?.audioEngine.stop()
+        recEngine.startListening { started in
+          result(started)
+        }
+      case "stopListening":
+        recEngine.stopListening()
+        result(true)
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
   }
 }
 
 private final class NativeAudioEngine: NSObject, AVSpeechSynthesizerDelegate {
   private let synthesizer = AVSpeechSynthesizer()
-  private var sessionConfigured = false
 
   override init() {
     super.init()
     synthesizer.delegate = self
   }
 
-  private func configureSession() {
-    guard !sessionConfigured else { return }
+  private func configurePlaybackSession() {
     let session = AVAudioSession.sharedInstance()
     do {
       try session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers, .mixWithOthers])
       try session.setActive(true)
-      sessionConfigured = true
     } catch {
       // Ignore gracefully if restricted.
     }
@@ -121,7 +150,7 @@ private final class NativeAudioEngine: NSObject, AVSpeechSynthesizerDelegate {
 
     DispatchQueue.main.async { [weak self] in
       guard let self = self else { return }
-      self.configureSession()
+      self.configurePlaybackSession()
       if self.synthesizer.isSpeaking {
         self.synthesizer.stopSpeaking(at: .immediate)
       }
@@ -155,7 +184,7 @@ private final class NativeAudioEngine: NSObject, AVSpeechSynthesizerDelegate {
 
   func playSfx(type: String) {
     DispatchQueue.main.async { [weak self] in
-      self?.configureSession()
+      self?.configurePlaybackSession()
       let soundId: SystemSoundID
       switch type {
       case "success":
@@ -172,6 +201,99 @@ private final class NativeAudioEngine: NSObject, AVSpeechSynthesizerDelegate {
         soundId = 1104
       }
       AudioServicesPlaySystemSound(soundId)
+    }
+  }
+}
+
+private final class NativeSpeechRecognizerEngine {
+  private weak var channel: FlutterMethodChannel?
+  private let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
+  private let avEngine = AVAudioEngine()
+  private var request: SFSpeechAudioBufferRecognitionRequest?
+  private var task: SFSpeechRecognitionTask?
+  private var isListening = false
+
+  init(channel: FlutterMethodChannel) {
+    self.channel = channel
+  }
+
+  func requestPermissions(completion: @escaping (Bool) -> Void) {
+    SFSpeechRecognizer.requestAuthorization { authStatus in
+      guard authStatus == .authorized else {
+        DispatchQueue.main.async { completion(false) }
+        return
+      }
+      AVAudioSession.sharedInstance().requestRecordPermission { micGranted in
+        DispatchQueue.main.async {
+          completion(micGranted)
+        }
+      }
+    }
+  }
+
+  func startListening(completion: @escaping (Bool) -> Void) {
+    requestPermissions { [weak self] granted in
+      guard let self = self, granted, let recognizer = self.recognizer, recognizer.isAvailable else {
+        completion(false)
+        return
+      }
+      self.stopListening()
+      do {
+        let session = AVAudioSession.sharedInstance()
+        try session.setCategory(.playAndRecord, mode: .measurement, options: [.duckOthers, .defaultToSpeaker])
+        try session.setActive(true, options: .notifyOthersOnDeactivation)
+
+        let req = SFSpeechAudioBufferRecognitionRequest()
+        req.shouldReportPartialResults = true
+        self.request = req
+
+        let inputNode = self.avEngine.inputNode
+        let format = inputNode.outputFormat(forBus: 0)
+        inputNode.removeTap(onBus: 0)
+        inputNode.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
+          req.append(buffer)
+        }
+
+        self.avEngine.prepare()
+        try self.avEngine.start()
+        self.isListening = true
+
+        self.task = recognizer.recognitionTask(with: req) { [weak self] result, error in
+          guard let self = self else { return }
+          if let result = result {
+            let text = result.bestTranscription.formattedString
+            DispatchQueue.main.async {
+              self.channel?.invokeMethod("onTranscript", arguments: text)
+            }
+            if result.isFinal {
+              self.stopListening()
+            }
+          } else if error != nil {
+            self.stopListening()
+          }
+        }
+        completion(true)
+      } catch {
+        self.stopListening()
+        completion(false)
+      }
+    }
+  }
+
+  func stopListening() {
+    if avEngine.isRunning {
+      avEngine.stop()
+    }
+    avEngine.inputNode.removeTap(onBus: 0)
+    request?.endAudio()
+    request = nil
+    task?.cancel()
+    task = nil
+    if isListening {
+      isListening = false
+      DispatchQueue.main.async { [weak self] in
+        self?.channel?.invokeMethod("onDone", arguments: nil)
+      }
     }
   }
 }
@@ -236,7 +358,6 @@ private final class NativeReminderEngine: NSObject, UNUserNotificationCenterDele
     UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [dailyId])
   }
 
-  // Show notification banner even while the app is open!
   func userNotificationCenter(
     _ center: UNUserNotificationCenter,
     willPresent notification: UNNotification,

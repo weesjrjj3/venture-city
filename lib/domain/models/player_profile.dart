@@ -26,7 +26,9 @@ class PlayerProfile {
     this.unlockedThemes = const ['ocean'],
     this.completedUnitIds = const [],
     this.masteredGrammarUnitIds = const [],
+    this.masteredStoryUnitIds = const [],
     this.weakUnitIds = const [],
+    this.bestArenaScore = 0,
     this.badges = const [],
     this.masteredWords = const [],
     this.quickReviewsDone = 0,
@@ -59,7 +61,9 @@ class PlayerProfile {
   final List<String> unlockedThemes;
   final List<int> completedUnitIds;
   final List<int> masteredGrammarUnitIds;
+  final List<int> masteredStoryUnitIds;
   final List<int> weakUnitIds;
+  final int bestArenaScore;
   final List<String> badges;
   final List<String> masteredWords;
   final int quickReviewsDone;
@@ -71,7 +75,8 @@ class PlayerProfile {
   int get level => (xp ~/ 150) + 1;
   double get levelProgress => (xp % 150) / 150.0;
   bool get allUnitsCompleted => completedUnitIds.length >= 10;
-  int get totalStars => completedUnitIds.length + masteredGrammarUnitIds.length;
+  int get totalStars =>
+      completedUnitIds.length + masteredGrammarUnitIds.length + masteredStoryUnitIds.length;
   bool get allDailyQuestsDone =>
       dailyGrammarDone >= 1 && dailySentencesBuilt >= 2 && dailyMissionsDone >= 1;
 
@@ -109,7 +114,9 @@ class PlayerProfile {
     List<String>? unlockedThemes,
     List<int>? completedUnitIds,
     List<int>? masteredGrammarUnitIds,
+    List<int>? masteredStoryUnitIds,
     List<int>? weakUnitIds,
+    int? bestArenaScore,
     List<String>? badges,
     List<String>? masteredWords,
     int? quickReviewsDone,
@@ -142,7 +149,9 @@ class PlayerProfile {
       unlockedThemes: unlockedThemes ?? this.unlockedThemes,
       completedUnitIds: completedUnitIds ?? this.completedUnitIds,
       masteredGrammarUnitIds: masteredGrammarUnitIds ?? this.masteredGrammarUnitIds,
+      masteredStoryUnitIds: masteredStoryUnitIds ?? this.masteredStoryUnitIds,
       weakUnitIds: weakUnitIds ?? this.weakUnitIds,
+      bestArenaScore: bestArenaScore ?? this.bestArenaScore,
       badges: badges ?? this.badges,
       masteredWords: masteredWords ?? this.masteredWords,
       quickReviewsDone: quickReviewsDone ?? this.quickReviewsDone,
@@ -177,7 +186,9 @@ class PlayerProfile {
         'unlockedThemes': unlockedThemes,
         'completedUnitIds': completedUnitIds,
         'masteredGrammarUnitIds': masteredGrammarUnitIds,
+        'masteredStoryUnitIds': masteredStoryUnitIds,
         'weakUnitIds': weakUnitIds,
+        'bestArenaScore': bestArenaScore,
         'badges': badges,
         'masteredWords': masteredWords,
         'quickReviewsDone': quickReviewsDone,
@@ -221,10 +232,15 @@ class PlayerProfile {
               ?.map((e) => e as int)
               .toList() ??
           const [],
+      masteredStoryUnitIds: (json['masteredStoryUnitIds'] as List<dynamic>?)
+              ?.map((e) => e as int)
+              .toList() ??
+          const [],
       weakUnitIds: (json['weakUnitIds'] as List<dynamic>?)
               ?.map((e) => e as int)
               .toList() ??
           const [],
+      bestArenaScore: (json['bestArenaScore'] as int?) ?? 0,
       badges: (json['badges'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??

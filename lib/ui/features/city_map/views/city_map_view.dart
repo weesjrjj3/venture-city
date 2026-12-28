@@ -15,6 +15,8 @@ class CityMapView extends StatefulWidget {
     required this.speechService,
     required this.onOpenUnit,
     required this.onOpenGrammarLab,
+    required this.onOpenStoryRoleplay,
+    required this.onOpenBossArena,
     required this.onOpenQuickMix,
   });
 
@@ -23,6 +25,8 @@ class CityMapView extends StatefulWidget {
   final SpeechService speechService;
   final void Function(CityUnit unit) onOpenUnit;
   final void Function(CityUnit unit) onOpenGrammarLab;
+  final void Function(CityUnit unit) onOpenStoryRoleplay;
+  final VoidCallback onOpenBossArena;
   final VoidCallback onOpenQuickMix;
 
   @override
@@ -37,6 +41,7 @@ class _CityMapViewState extends State<CityMapView> {
     final accent = Color(unit.colorValue);
     final grammarDone = p.masteredGrammarUnitIds.contains(unit.id);
     final simDone = p.completedUnitIds.contains(unit.id);
+    final storyDone = p.masteredStoryUnitIds.contains(unit.id);
 
     showModalBottomSheet<void>(
       context: context,
@@ -151,7 +156,7 @@ class _CityMapViewState extends State<CityMapView> {
                 const SizedBox(height: 10),
                 // Button 2: Live Simulation
                 SizedBox(
-                  height: 54,
+                  height: 52,
                   child: ElevatedButton.icon(
                     onPressed: () {
                       Navigator.of(ctx).pop();
@@ -163,6 +168,29 @@ class _CityMapViewState extends State<CityMapView> {
                       simDone
                           ? '2. أعد لعب المحاكاة (مكتمل 🏆)'
                           : '2. العب المحاكاة التفاعلية (+${unit.xpReward} XP)',
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                // Button 3: Story Roleplay + Mic Coach
+                SizedBox(
+                  height: 52,
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      Navigator.of(ctx).pop();
+                      widget.onOpenStoryRoleplay(unit);
+                    },
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: accent,
+                      side: BorderSide(color: storyDone ? VentureTheme.success : accent, width: 1.6),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                    ),
+                    icon: Icon(storyDone ? Icons.verified_rounded : Icons.mic_rounded),
+                    label: Text(
+                      storyDone
+                          ? '3. قصة وحوار + المايك (مُتقَن 📖)'
+                          : '3. قصة وحوار + مدرّب النطق 🎙️',
+                      style: const TextStyle(fontWeight: FontWeight.w800),
                     ),
                   ),
                 ),
@@ -218,7 +246,7 @@ class _CityMapViewState extends State<CityMapView> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '⭐ ${profile.totalStars}/20 stars  •  🔥 ${profile.streakDays}d streak  •  Lv.${profile.level}',
+                          '⭐ ${profile.totalStars}/30 stars  •  🔥 ${profile.streakDays}d streak  •  Lv.${profile.level}',
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.94),
                             fontSize: 12.5,
@@ -229,7 +257,7 @@ class _CityMapViewState extends State<CityMapView> {
                         ClipRRect(
                           borderRadius: BorderRadius.circular(8),
                           child: LinearProgressIndicator(
-                            value: profile.totalStars / 20.0,
+                            value: profile.totalStars / 30.0,
                             minHeight: 7,
                             backgroundColor: Colors.white.withValues(alpha: 0.25),
                             valueColor: const AlwaysStoppedAnimation(VentureTheme.amber),
@@ -389,6 +417,38 @@ class _CityMapViewState extends State<CityMapView> {
                 ),
               ),
             ),
+            const SizedBox(height: 10),
+            // Speed Boss Arena Card (3 Hearts + Countdown!)
+            Material(
+              color: const Color(0xFFFFF1F2),
+              borderRadius: BorderRadius.circular(18),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(18),
+                onTap: widget.onOpenBossArena,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: const Color(0xFFE11D48).withValues(alpha: 0.45)),
+                  ),
+                  child: Row(
+                    children: [
+                      const Text('⚔️', style: TextStyle(fontSize: 22)),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          showAr
+                              ? 'حلبة السرعة والقلوب (3 ❤️) — أعلى رقم: ${profile.bestArenaScore}'
+                              : 'Speed Boss Arena (3 ❤️) — Best: ${profile.bestArenaScore}',
+                          style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w900, color: Color(0xFF9F1239)),
+                        ),
+                      ),
+                      const Icon(Icons.play_arrow_rounded, color: Color(0xFF9F1239)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
             const SizedBox(height: 16),
             Row(
               children: [
@@ -422,6 +482,7 @@ class _CityMapViewState extends State<CityMapView> {
                     final unit = widget.units[i];
                     final grammarStar = profile.masteredGrammarUnitIds.contains(unit.id);
                     final simStar = profile.completedUnitIds.contains(unit.id);
+                    final storyStar = profile.masteredStoryUnitIds.contains(unit.id);
                     return Padding(
                       padding: const EdgeInsets.symmetric(vertical: 7),
                       child: Align(
@@ -432,6 +493,7 @@ class _CityMapViewState extends State<CityMapView> {
                             unit: unit,
                             grammarStar: grammarStar,
                             simStar: simStar,
+                            storyStar: storyStar,
                             showArabic: showAr,
                             onTap: () => _openUnitHub(context, unit),
                           ),
@@ -509,6 +571,7 @@ class _UnitMapCard extends StatelessWidget {
     required this.unit,
     required this.grammarStar,
     required this.simStar,
+    required this.storyStar,
     required this.showArabic,
     required this.onTap,
   });
@@ -516,13 +579,14 @@ class _UnitMapCard extends StatelessWidget {
   final CityUnit unit;
   final bool grammarStar;
   final bool simStar;
+  final bool storyStar;
   final bool showArabic;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final accent = Color(unit.colorValue);
-    final bothDone = grammarStar && simStar;
+    final allDone = grammarStar && simStar && storyStar;
 
     return Material(
       color: Colors.white,
@@ -537,7 +601,7 @@ class _UnitMapCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(22),
             border: Border.all(
-              color: bothDone ? VentureTheme.success : accent.withValues(alpha: 0.5),
+              color: allDone ? VentureTheme.success : accent.withValues(alpha: 0.5),
               width: 2,
             ),
           ),
@@ -548,14 +612,14 @@ class _UnitMapCard extends StatelessWidget {
                 height: 52,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: bothDone
+                    colors: allDone
                         ? [VentureTheme.success, const Color(0xFF22C55E)]
                         : [accent, accent.withValues(alpha: 0.72)],
                   ),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Icon(
-                  bothDone ? Icons.verified_rounded : resolveCityIcon(unit.iconKey),
+                  allDone ? Icons.verified_rounded : resolveCityIcon(unit.iconKey),
                   color: Colors.white,
                   size: 26,
                 ),
@@ -569,11 +633,12 @@ class _UnitMapCard extends StatelessWidget {
                       children: [
                         Text(
                           'UNIT ${unit.id}',
-                          style: TextStyle(color: bothDone ? VentureTheme.success : accent, fontSize: 11, fontWeight: FontWeight.w900),
+                          style: TextStyle(color: allDone ? VentureTheme.success : accent, fontSize: 11, fontWeight: FontWeight.w900),
                         ),
                         const SizedBox(width: 8),
                         Icon(Icons.star_rounded, size: 15, color: grammarStar ? VentureTheme.amber : const Color(0xFFCBD5E1)),
                         Icon(Icons.emoji_events_rounded, size: 15, color: simStar ? VentureTheme.success : const Color(0xFFCBD5E1)),
+                        Icon(Icons.mic_rounded, size: 14, color: storyStar ? const Color(0xFF7C3AED) : const Color(0xFFCBD5E1)),
                       ],
                     ),
                     Text(
@@ -591,7 +656,7 @@ class _UnitMapCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(Icons.play_circle_fill_rounded, color: bothDone ? VentureTheme.success : accent, size: 32),
+              Icon(Icons.play_circle_fill_rounded, color: allDone ? VentureTheme.success : accent, size: 32),
             ],
           ),
         ),

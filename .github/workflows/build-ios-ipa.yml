@@ -53,15 +53,15 @@ jobs:
       - name: Publish GitHub Release with IPA
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v3.0.0-latest' }}
-          name: Venture City v3.0 iOS (Grammar Lab + Reminders + Voice)
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v4.0.0-latest' }}
+          name: Venture City v4.0 iOS (Mic Coach + Stories + Speed Arena)
           body: |
-            **Venture City v3.0** — Huge overhaul!
-            - **Interactive Grammar Lab for ALL 10 Units**: Visual Arabic-first pattern blocks, common-mistake traps, Word-Tile Sentence Builders, and Mistake Spotter!
-            - **Real iOS Daily Reminders** (`UNUserNotificationCenter`) with custom time picker & 3-second test button!
-            - **Daily Quests, Streak Counter, Weak-Spot Smart Review & Golden Treasure Chest!**
-            - **20 Stars (Grammar Star + Simulation Star per unit), 15 Badges & Confetti Celebrations!**
-            - **Native iOS Voice (`AVSpeechSynthesizer`) + Slow-Speech (`0.68x`) + Game Sound Effects!**
+            **Venture City v4.0** — Complete interactive iOS English simulator!
+            - **Native Microphone Speaking Coach** (`SFSpeechRecognizer` + word-by-word accuracy scoring!)
+            - **10 Multi-Turn Story Roleplays** (branching chat bubbles + Arabic explanations + speaking challenge!)
+            - **Speed Boss Arena** (3 Hearts ❤️, 15s countdown timer, combo multiplier & personal best record!)
+            - **30 Total Stars** (Grammar ⭐ + Simulation 🏆 + Story/Voice 🎙️) & **18 Collectible Badges!**
+            - **Grammar Lab**, **Word-Tile Builder**, **Daily Quests**, **Treasure Chest**, **SRS Weak Spots**, **Native iOS Daily Reminders** & **Native Voice + Slow Mode**!
 
             Download `VentureCity-unsigned.ipa` below and sideload with **Sideloadly**, **AltStore**, **SideStore**, or **TrollStore**.
           files: VentureCity-unsigned.ipa

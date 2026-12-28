@@ -2,10 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'data/repositories/curriculum_repository.dart';
 import 'data/repositories/player_repository.dart';
 import 'data/services/notification_service.dart';
+import 'data/services/speech_recognition_service.dart';
 import 'data/services/speech_service.dart';
 import 'domain/models/city_unit.dart';
 import 'ui/core/theme.dart';
 import 'ui/core/widgets/character_avatar.dart';
+import 'ui/features/arena/views/boss_arena_view.dart';
 import 'ui/features/city_map/view_models/city_map_view_model.dart';
 import 'ui/features/city_map/views/city_map_view.dart';
 import 'ui/features/grammar_lab/views/grammar_lab_view.dart';
@@ -16,6 +18,7 @@ import 'ui/features/missions/views/routine_and_club_views.dart';
 import 'ui/features/missions/views/school_and_family_views.dart';
 import 'ui/features/missions/views/station_and_market_views.dart';
 import 'ui/features/profile/views/profile_view.dart';
+import 'ui/features/story_roleplay/views/story_roleplay_view.dart';
 import 'ui/features/vocab_deck/views/vocab_deck_view.dart';
 import 'ui/features/work_mall/views/work_mall_view.dart';
 
@@ -26,6 +29,7 @@ void main() {
     playerRepository: PlayerRepository(),
     speechService: SpeechService(),
     notificationService: NotificationService(),
+    speechRecService: SpeechRecognitionService(),
   ));
 }
 
@@ -36,12 +40,14 @@ class VentureCityApp extends StatelessWidget {
     required this.playerRepository,
     required this.speechService,
     this.notificationService,
+    this.speechRecService,
   });
 
   final CurriculumRepository curriculumRepository;
   final PlayerRepository playerRepository;
   final SpeechService speechService;
   final NotificationService? notificationService;
+  final SpeechRecognitionService? speechRecService;
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +63,7 @@ class VentureCityApp extends StatelessWidget {
             playerRepository: playerRepository,
             speechService: speechService,
             notificationService: notificationService ?? NotificationService(),
+            speechRecService: speechRecService ?? SpeechRecognitionService(),
           ),
         );
       },
@@ -71,12 +78,14 @@ class VentureHomeShell extends StatefulWidget {
     required this.playerRepository,
     required this.speechService,
     required this.notificationService,
+    required this.speechRecService,
   });
 
   final CurriculumRepository curriculumRepository;
   final PlayerRepository playerRepository;
   final SpeechService speechService;
   final NotificationService notificationService;
+  final SpeechRecognitionService speechRecService;
 
   @override
   State<VentureHomeShell> createState() => _VentureHomeShellState();
@@ -188,6 +197,36 @@ class _VentureHomeShellState extends State<VentureHomeShell> {
     );
   }
 
+  Future<void> _openStoryForUnitId(int unitId) async {
+    final unit = _cityVm.units.where((u) => u.id == unitId).firstOrNull;
+    final story = await widget.curriculumRepository.loadStoryForUnit(unitId);
+    if (!mounted || story == null) return;
+    final accent = unit != null ? Color(unit.colorValue) : VentureTheme.primary;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => StoryRoleplayView(
+          story: story,
+          accentColor: accent,
+          playerRepository: widget.playerRepository,
+          speechService: widget.speechService,
+          speechRecService: widget.speechRecService,
+        ),
+      ),
+    );
+  }
+
+  void _openBossArena() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => BossArenaView(
+          curriculumRepository: widget.curriculumRepository,
+          playerRepository: widget.playerRepository,
+          speechService: widget.speechService,
+        ),
+      ),
+    );
+  }
+
   void _openUnit1ById() {
     final u1 = _cityVm.units.where((u) => u.id == 1).firstOrNull;
     if (u1 != null) _openUnit(u1);
@@ -277,6 +316,8 @@ class _VentureHomeShellState extends State<VentureHomeShell> {
                                 speechService: widget.speechService,
                                 onOpenUnit: _openUnit,
                                 onOpenGrammarLab: (u) => _openGrammarLabForUnitId(u.id),
+                                onOpenStoryRoleplay: (u) => _openStoryForUnitId(u.id),
+                                onOpenBossArena: _openBossArena,
                                 onOpenQuickMix: _openQuickMix,
                               ),
                               VocabDeckView(

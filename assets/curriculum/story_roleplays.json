@@ -1,0 +1,347 @@
+{
+  "stories": [
+    {
+      "unitId": 1,
+      "titleEn": "Airport Welcome Desk",
+      "titleAr": "مكتب الترحيب بالمطار",
+      "npcName": "Officer Maya",
+      "npcIcon": "support_agent",
+      "speakPrompt": "Hello! My name is Maya. I am from Jordan.",
+      "speakPromptAr": "انطق الجملة بصوت واضح لتفعيل شارة الصوت:",
+      "turns": [
+        {
+          "npcEn": "Good afternoon! Welcome to Venture City. What is your name?",
+          "npcAr": "مساء الخير! أهلاً بك في مدينة فينتشر. ما اسمك؟",
+          "options": [
+            {"en": "Hello! My name is Tariq.", "ar": "مرحباً! اسمي طارق.", "ok": true, "whyAr": "جملة كاملة وصحيحة مع is."},
+            {"en": "Me name banana.", "ar": "اسمي موزة!", "ok": false, "whyAr": "رد طريف! الصواب استخدام My name is + اسمك."},
+            {"en": "I from airport.", "ar": "أنا من المطار.", "ok": false, "whyAr": "لا تحذف الفعل am — قل I am."}
+          ]
+        },
+        {
+          "npcEn": "Nice to meet you! Where are you from?",
+          "npcAr": "تشرفت بمعرفتك! من أين أنت؟",
+          "options": [
+            {"en": "I is from Egypt.", "ar": "خطأ في الفعل مع I", "ok": false, "whyAr": "مع الضمير I نستخدم am دائماً وليس is."},
+            {"en": "I am from Saudi Arabia.", "ar": "أنا من السعودية.", "ok": true, "whyAr": "ممتاز! I am from + البلد."},
+            {"en": "From yesterday.", "ar": "من الأمس!", "ok": false, "whyAr": "السؤال عن المكان (Where) وليس الوقت."}
+          ]
+        },
+        {
+          "npcEn": "Awesome! What is your phone number for your city pass?",
+          "npcAr": "رائع! ما رقم هاتفك لإصدار تصريح المدينة؟",
+          "options": [
+            {"en": "It is 555-0148.", "ar": "رقمي هو 555-0148.", "ok": true, "whyAr": "صيغة طبيعية ومختصرة: It is + الرقم."},
+            {"en": "My phone are happy.", "ar": "هاتفي سعيد!", "ok": false, "whyAr": "أعطها الرقم باستخدام It is..."}
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": 2,
+      "titleEn": "First Day in Class",
+      "titleAr": "أول يوم في الفصل",
+      "npcName": "Ms. Nadia",
+      "npcIcon": "school",
+      "speakPrompt": "May I borrow a pencil, please?",
+      "speakPromptAr": "انطق سؤال الاستعارة المهذب:",
+      "turns": [
+        {
+          "npcEn": "Good morning! Look at the board. Is this your notebook?",
+          "npcAr": "صباح الخير! انظر للسبورة. هل هذا دفترك؟",
+          "options": [
+            {"en": "Yes, that is my notebook. Thank you!", "ar": "نعم، هذا دفتري. شكراً!", "ok": true, "whyAr": "مفرد → is."},
+            {"en": "Yes, those are my notebook.", "ar": "جمع مع مفرد!", "ok": false, "whyAr": "الدفتر واحد فقط ← لا نستخدم those are."}
+          ]
+        },
+        {
+          "npcEn": "Oh! Do you have a pencil for the quiz?",
+          "npcAr": "أوه! هل معك قلم رصاص للاختبار؟",
+          "options": [
+            {"en": "Give pencil fast!", "ar": "غير مهذب!", "ok": false, "whyAr": "في الصف نستخدم May I borrow...?"},
+            {"en": "Sorry, may I borrow a pencil?", "ar": "عذراً، هل يمكنني استعارة قلم رصاص؟", "ok": true, "whyAr": "أسلوب مهذب ومثالي."}
+          ]
+        },
+        {
+          "npcEn": "Sure! Here you go. And those markers are for group work.",
+          "npcAr": "بالتأكيد! تفضل. وتلك الأقلام للعمل الجماعي.",
+          "options": [
+            {"en": "Thank you, Ms. Nadia!", "ar": "شكراً لك يا أستاذة نادية!", "ok": true, "whyAr": "رد طبيعي ومحترم."}
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": 3,
+      "titleEn": "Surprise Family Picnic",
+      "titleAr": "نزهة العائلة المفاجئة",
+      "npcName": "Layla",
+      "npcIcon": "groups",
+      "speakPrompt": "This is my sister. Her name is Sara.",
+      "speakPromptAr": "انطق جملة تعريف الأخت:",
+      "turns": [
+        {
+          "npcEn": "Hi! Who is that boy playing soccer over there?",
+          "npcAr": "أهلاً! من ذلك الولد الذي يلعب كرة القدم هناك؟",
+          "options": [
+            {"en": "That is my brother. His name is Karim.", "ar": "ذلك أخي. اسمه كريم.", "ok": true, "whyAr": "أخ مذكر ← His."},
+            {"en": "That is my brother. Her name is Karim.", "ar": "Her لمؤنث!", "ok": false, "whyAr": "كريم مذكر لذلك نستخدم His وليس Her."}
+          ]
+        },
+        {
+          "npcEn": "Cool! And where do your parents live?",
+          "npcAr": "رائع! وأين يسكن والداك؟",
+          "options": [
+            {"en": "Their house is near Oakwood Park.", "ar": "منزلهما قريب من الحديقة.", "ok": true, "whyAr": "الوالدان جمع ← Their."},
+            {"en": "His house is near Oakwood Park.", "ar": "His للمفرد فقط", "ok": false, "whyAr": "للمتعدد (parents) نستخدم Their."}
+          ]
+        },
+        {
+          "npcEn": "I brought juice! Should we eat now?",
+          "npcAr": "أحضرت العصير! هل نأكل الآن؟",
+          "options": [
+            {"en": "Yes! Our picnic basket is right here.", "ar": "نعم! سلة نزهتنا هنا تماماً.", "ok": true, "whyAr": "Our تعبّر عن ملكيتنا جميعاً."}
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": 4,
+      "titleEn": "Late-Night Clinic Visit",
+      "titleAr": "زيارة العيادة المسائية",
+      "npcName": "Dr. Rami",
+      "npcIcon": "local_hospital",
+      "speakPrompt": "I have a headache and a fever.",
+      "speakPromptAr": "اشرح الأعراض للطبيب بصوتك:",
+      "turns": [
+        {
+          "npcEn": "Hello! What brings you to City Clinic tonight?",
+          "npcAr": "مرحباً! ما الذي أتى بك إلى العيادة الليلة؟",
+          "options": [
+            {"en": "I have a bad headache.", "ar": "لدي صداع شديد.", "ok": true, "whyAr": "مع I نستخدم have ثم a."},
+            {"en": "I has headache.", "ar": "خطأ في has وحذف a", "ok": false, "whyAr": "الضمير I يأخذ have، ونضيف a قبل headache."}
+          ]
+        },
+        {
+          "npcEn": "I see. How about your brother? Is he sick too?",
+          "npcAr": "فهمت. وماذا عن أخيك؟ هل هو مريض أيضاً؟",
+          "options": [
+            {"en": "Yes, he has a fever.", "ar": "نعم، لديه حمى.", "ok": true, "whyAr": "مع he نستخدم has."},
+            {"en": "Yes, he have fever.", "ar": "خطأ مع he", "ok": false, "whyAr": "المفرد الغائب he يأخذ has + a."}
+          ]
+        },
+        {
+          "npcEn": "Drink warm water, take this medicine, and rest tonight!",
+          "npcAr": "اشرب ماءً دافئاً وخذ هذا الدواء وارتَح الليلة!",
+          "options": [
+            {"en": "Thank you, Doctor! Have a good night.", "ar": "شكراً يا دكتور! تصبح على خير.", "ok": true, "whyAr": "رد لائق وواضح."}
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": 5,
+      "titleEn": "The Lost Courier",
+      "titleAr": "مندوب التوصيل التائه",
+      "npcName": "Omar",
+      "npcIcon": "map",
+      "speakPrompt": "Excuse me, where is the pharmacy?",
+      "speakPromptAr": "اسأل عن الصيدلية بصوتك:",
+      "turns": [
+        {
+          "npcEn": "Hey! I'm lost. Is the bank near here?",
+          "npcAr": "مرحباً! أنا تائه. هل البنك قريب من هنا؟",
+          "options": [
+            {"en": "Yes, it is next to the pharmacy.", "ar": "نعم، هو بجانب الصيدلية.", "ok": true, "whyAr": "next to تعبير صحيح كامل."},
+            {"en": "Yes, it is next pharmacy.", "ar": "ينقصك to!", "ok": false, "whyAr": "لا تحذف to بعد next."}
+          ]
+        },
+        {
+          "npcEn": "Oh great! What about the library?",
+          "npcAr": "ممتاز! وماذا عن المكتبة؟",
+          "options": [
+            {"en": "It is across from the park.", "ar": "إنها مقابل الحديقة.", "ok": true, "whyAr": "across from تعني مقابل."},
+            {"en": "It is across park.", "ar": "ينقصك from!", "ok": false, "whyAr": "كلمة across يتبعها from دائماً."}
+          ]
+        },
+        {
+          "npcEn": "You saved my delivery shift! Thanks a million!",
+          "npcAr": "أنقذت وردية التوصيل! ألف شكر!",
+          "options": [
+            {"en": "You're welcome! Have a great day.", "ar": "على الرحب والسعة! يومك سعيد.", "ok": true, "whyAr": "الرد الأشهر على الشكر."}
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": 6,
+      "titleEn": "Catch the Express Bus!",
+      "titleAr": "الحق بالحافلة السريعة!",
+      "npcName": "Agent Karim",
+      "npcIcon": "schedule",
+      "speakPrompt": "The bus leaves on Monday at eight thirty.",
+      "speakPromptAr": "انطق جملة الموعد واليوم:",
+      "turns": [
+        {
+          "npcEn": "Hurry! Do you know what time the bus leaves?",
+          "npcAr": "أسرع! هل تعرف متى تغادر الحافلة؟",
+          "options": [
+            {"en": "It leaves at 8:30.", "ar": "تغادر الساعة 8:30.", "ok": true, "whyAr": "الساعات دائماً تأخذ at."},
+            {"en": "It leaves on 8:30.", "ar": "on للأيام فقط!", "ok": false, "whyAr": "مع الساعة نستخدم at وليس on."}
+          ]
+        },
+        {
+          "npcEn": "Nice! And when is your English test?",
+          "npcAr": "رائع! ومتى اختبار اللغة الإنجليزية؟",
+          "options": [
+            {"en": "It is on Monday at 10:00.", "ar": "يوم الاثنين الساعة 10:00.", "ok": true, "whyAr": "ON اليوم + AT الساعة!"},
+            {"en": "It is at Monday on 10:00.", "ar": "معكوسة!", "ok": false, "whyAr": "قل on Monday ثم at 10:00."}
+          ]
+        },
+        {
+          "npcEn": "Door is closing — jump in!",
+          "npcAr": "الباب يغلق — اركب بسرعة!",
+          "options": [
+            {"en": "Thank you! Right on time!", "ar": "شكراً! في الوقت المناسب تماماً!", "ok": true, "whyAr": "تعبير ممتاز!"}
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": 7,
+      "titleEn": "Fresh Market Checkout",
+      "titleAr": "الدفع في السوق الطازج",
+      "npcName": "Cashier Lina",
+      "npcIcon": "shopping_cart",
+      "speakPrompt": "How much are the apples, please?",
+      "speakPromptAr": "اسأل عن سعر التفاح بصوتك:",
+      "turns": [
+        {
+          "npcEn": "Hi! Welcome to Fresh Market. Did you find everything?",
+          "npcAr": "مرحباً! أهلاً بك. هل وجدت كل طلباتك؟",
+          "options": [
+            {"en": "Yes! How much are the apples?", "ar": "نعم! كم سعر التفاح؟", "ok": true, "whyAr": "apples جمع ← are."},
+            {"en": "Yes! How much is the apples?", "ar": "is للمفرد!", "ok": false, "whyAr": "apples جمع لذلك نسأل بـ are."}
+          ]
+        },
+        {
+          "npcEn": "They are five dollars. Anything else?",
+          "npcAr": "سعرها خمسة دولارات. هل من شيء آخر؟",
+          "options": [
+            {"en": "How much is this milk?", "ar": "كم سعر هذا الحليب؟", "ok": true, "whyAr": "الحليب غير معدود/مفرد ← is."},
+            {"en": "How much are this milk?", "ar": "خطأ في are", "ok": false, "whyAr": "this milk مفرد ← is."}
+          ]
+        },
+        {
+          "npcEn": "Your total is $18. Here is your change and receipt!",
+          "npcAr": "المجموع 18 دولار. تفضل الباقي والفاتورة!",
+          "options": [
+            {"en": "Thanks! Have a nice afternoon.", "ar": "شكراً! طاب مساؤك.", "ok": true, "whyAr": "تحية وداع مهذبة."}
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": 8,
+      "titleEn": "Job Interview at Shop Smart",
+      "titleAr": "مقابلة عمل في شوب سمارت",
+      "npcName": "Manager Sam",
+      "npcIcon": "work",
+      "speakPrompt": "Does she sell clothes? Yes, she does.",
+      "speakPromptAr": "انطق السؤال وجوابه بصوتك:",
+      "turns": [
+        {
+          "npcEn": "Welcome to the interview! What does a mechanic do?",
+          "npcAr": "أهلاً بالمقابلة! ماذا يفعل الميكانيكي؟",
+          "options": [
+            {"en": "He fixes cars.", "ar": "هو يصلح السيارات.", "ok": true, "whyAr": "مع he نضيف es للفعل fix ← fixes."},
+            {"en": "He fix cars.", "ar": "ينقصك حرف s/es", "ok": false, "whyAr": "المضارع البسيط مع he يحتاج fixes."}
+          ]
+        },
+        {
+          "npcEn": "Great! Ask me a question about Nadia the receptionist.",
+          "npcAr": "رائع! اسألني سؤالاً عن نادية موظفة الاستقبال.",
+          "options": [
+            {"en": "Does she answer the phone?", "ar": "هل هي ترد على الهاتف؟", "ok": true, "whyAr": "Does + she + الفعل بدون s!"},
+            {"en": "Does she answers the phone?", "ar": "لا تكرر الـ s!", "ok": false, "whyAr": "Does تحذف الـ s من الفعل answers ← answer."}
+          ]
+        },
+        {
+          "npcEn": "Yes, she does! Welcome to the team — you're hired!",
+          "npcAr": "نعم تفعل! أهلاً بك بالفريق — تم توظيفك!",
+          "options": [
+            {"en": "Thank you so much! I'm excited to start!", "ar": "شكراً جزيلاً! أنا متحمس للبدء!", "ok": true, "whyAr": "جملة احترافية ومشجعة!"}
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": 9,
+      "titleEn": "Crazy Monday Morning",
+      "titleAr": "صباح الاثنين السريع",
+      "npcName": "Roommate Ali",
+      "npcIcon": "home",
+      "speakPrompt": "He is making breakfast right now.",
+      "speakPromptAr": "صف ما يحدث الآن بصوتك:",
+      "turns": [
+        {
+          "npcEn": "Good morning! What is Omar doing in the kitchen?",
+          "npcAr": "صباح الخير! ماذا يفعل عمر في المطبخ الآن؟",
+          "options": [
+            {"en": "He is making breakfast.", "ar": "هو يحضّر الفطور الآن.", "ok": true, "whyAr": "مضارع مستمر: is + making."},
+            {"en": "He making breakfast.", "ar": "ينقصك is!", "ok": false, "whyAr": "لا تكتب verb-ing بدون is/am/are."}
+          ]
+        },
+        {
+          "npcEn": "Smells delicious! And what are the kids doing?",
+          "npcAr": "الرائحة رائعة! وماذا يفعل الأطفال؟",
+          "options": [
+            {"en": "They are cleaning the room.", "ar": "هم ينظفون الغرفة.", "ok": true, "whyAr": "They جمع ← are + cleaning."},
+            {"en": "They is cleaning.", "ar": "They لا تأخذ is", "ok": false, "whyAr": "مع الجمع They نستخدم are."}
+          ]
+        },
+        {
+          "npcEn": "Awesome! Grab your backpack, let's go!",
+          "npcAr": "ممتاز! خذ حقيبتك، هيا بنا!",
+          "options": [
+            {"en": "I am ready! Let's walk together.", "ar": "أنا جاهز! هيا نمشي معاً.", "ok": true, "whyAr": "ممتاز!"}
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": 10,
+      "titleEn": "Community Club Open House",
+      "titleAr": "اليوم المفتوح في النادي",
+      "npcName": "Coach Maya",
+      "npcIcon": "music_note",
+      "speakPrompt": "I like to play guitar on weekends.",
+      "speakPromptAr": "عبّر عن هوايتك بصوتك:",
+      "turns": [
+        {
+          "npcEn": "Welcome to the Club Fair! What do you like to do?",
+          "npcAr": "أهلاً في معرض النادي! ماذا تحب أن تفعل؟",
+          "options": [
+            {"en": "I like to play the guitar.", "ar": "أحب العزف على الجيتار.", "ok": true, "whyAr": "like + to + الفعل الأساسي!"},
+            {"en": "I like play guitar.", "ar": "ينقصك كلمة to!", "ok": false, "whyAr": "لا تنسَ to بين like و play."}
+          ]
+        },
+        {
+          "npcEn": "And what about your friend Lina?",
+          "npcAr": "وماذا عن صديقتك لينا؟",
+          "options": [
+            {"en": "She likes to cook healthy food.", "ar": "هي تحب طبخ الطعام الصحي.", "ok": true, "whyAr": "مع She نضيف s لـ like ← likes!"},
+            {"en": "She like to cook.", "ar": "ينقصك s مع She", "ok": false, "whyAr": "She مفرد غائب ← likes to cook."}
+          ]
+        },
+        {
+          "npcEn": "Both classes start at 6:00 PM! Here is your club pass.",
+          "npcAr": "الحصتان تبدآن الساعة 6 مساءً! تفضل بطاقة النادي.",
+          "options": [
+            {"en": "Thank you! See you on Monday!", "ar": "شكراً! أراك يوم الاثنين!", "ok": true, "whyAr": "تحية مثالية!"}
+          ]
+        }
+      ]
+    }
+  ]
+}

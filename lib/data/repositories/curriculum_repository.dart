@@ -2,6 +2,7 @@ import '../../domain/models/city_unit.dart';
 import '../../domain/models/dialogue_mission.dart';
 import '../../domain/models/grammar_master_lesson.dart';
 import '../../domain/models/grammar_rule.dart';
+import '../../domain/models/story_roleplay.dart';
 import '../../domain/models/work_task.dart';
 import '../services/curriculum_service.dart';
 
@@ -17,6 +18,7 @@ class CurriculumRepository {
   Map<String, dynamic>? _cachedAllUnits;
   List<GrammarRule>? _cachedGrammar;
   List<GrammarMasterLesson>? _cachedMasterLessons;
+  List<StoryRoleplay>? _cachedStories;
 
   Future<List<CityUnit>> loadCityUnits() async {
     if (_cachedUnits != null) return _cachedUnits!;
@@ -69,6 +71,23 @@ class CurriculumRepository {
     final all = await loadGrammarMasterLessons();
     for (final l in all) {
       if (l.unitId == unitId) return l;
+    }
+    return null;
+  }
+
+  Future<List<StoryRoleplay>> loadStories() async {
+    if (_cachedStories != null) return _cachedStories!;
+    final json = await _service.loadJsonAsset('assets/curriculum/story_roleplays.json');
+    _cachedStories = (json['stories'] as List<dynamic>)
+        .map((e) => StoryRoleplay.fromJson(e as Map<String, dynamic>))
+        .toList();
+    return _cachedStories!;
+  }
+
+  Future<StoryRoleplay?> loadStoryForUnit(int unitId) async {
+    final all = await loadStories();
+    for (final s in all) {
+      if (s.unitId == unitId) return s;
     }
     return null;
   }
